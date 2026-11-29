@@ -1,0 +1,551 @@
+==========================================================
+ Message broker: make test on one node
+ Date:      Sat Nov 28 15:12:51 CST 2026
+ Job:       649471 (1 node(s): kura-1c.cnca)
+ Batch host kura-1c.cnca, 6 CPUs
+ Directory: /home/curso-1018/message_broker_distribuido
+ [i] gcc:    gcc (GCC) 12.4.0
+ [i] mpicc:  /opt/tools/openmpi-4.1.6-pmi2/bin/mpicc
+ [i] mpirun: /opt/tools/openmpi-4.1.6-pmi2/bin/mpirun (openmpi)
+ [i] Open MPI 4.1.6, Thread support: posix (MPI_THREAD_MULTIPLE: yes, OPAL support: yes, OMPI progress: no, ORTE progress: yes, Event lib: yes)
+ [i] python: Python 3.9.19
+==========================================================
+[build] make clean all
+mkdir -p build
+mkdir -p bin
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/brokerd.o src/broker/brokerd.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/groups.o src/broker/groups.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/net_util.o src/broker/net_util.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/protocol.o src/broker/protocol.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/metadata.o src/cluster/metadata.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mpi_layer.o src/cluster/mpi_layer.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/replication.o src/cluster/replication.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/job_queue.o src/cluster/job_queue.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/log.o src/storage/log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/fsutil.o src/storage/fsutil.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mbcli.o src/client/mbcli.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/client.o src/client/client.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mbbench.o src/bench/mbbench.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log.o tests/test_log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log_recovery.o tests/test_log_recovery.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log_retention.o tests/test_log_retention.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_metadata.o tests/test_metadata.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_race_log.o tests/test_race_log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_replica_reset.o tests/test_replica_reset.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_mpi_layer.o tests/test_mpi_layer.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mb_logdump.o tests/mb_logdump.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/brokerd build/brokerd.o build/groups.o build/net_util.o build/protocol.o build/metadata.o build/mpi_layer.o build/replication.o build/job_queue.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mbcli build/mbcli.o build/client.o build/net_util.o build/protocol.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mbbench build/mbbench.o build/client.o build/net_util.o build/protocol.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log build/test_log.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log_recovery build/test_log_recovery.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log_retention build/test_log_retention.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_metadata build/test_metadata.o build/metadata.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_race_log build/test_race_log.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_replica_reset build/test_replica_reset.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_mpi_layer build/test_mpi_layer.o build/mpi_layer.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mb_logdump build/mb_logdump.o build/log.o build/fsutil.o
+[test] make test
+═══ TEST SUITE
+
+═══ test_log · partition log: offsets, format, segments, visibility and waiting
+
+── append and read · consecutive offsets from 0 and exact bytes back
+  ✔ log != NULL
+  ✔ plog_append(log, first, 3, &base) == MB_OK
+  ✔ base == 0
+  ✔ plog_append(log, second, 2, &base) == MB_OK
+  ✔ base == 3
+  ✔ plog_end_offset(log) == 5
+  ✔ plog_read(log, 0, 1 << 20, false, &out, &n) == MB_OK
+  ✔ n == 5
+  ✔ out[i].offset == (int64_t)i
+  ✔ out[i].offset == (int64_t)i
+  ✔ out[i].offset == (int64_t)i
+  ✔ out[i].offset == (int64_t)i
+  ✔ out[i].offset == (int64_t)i
+  ✔ same_bytes(out[0].key, out[0].key_len, "k1", 2)
+  ✔ same_bytes(out[0].value, out[0].value_len, "hello", 5)
+  ✔ out[1].key == NULL && out[1].key_len == 0
+  ✔ same_bytes(out[1].value, out[1].value_len, binary, sizeof binary)
+  ✔ out[2].value_len == 0
+  ✔ same_bytes(out[4].value, out[4].value_len, "yy", 2)
+  ✔ out[0].timestamp_ms > 0
+  ✔ plog_read(log, 2, 1 << 20, false, &out, &n) == MB_OK
+  ✔ n == 3 && out[0].offset == 2
+  ✔ again != NULL && plog_end_offset(again) == 5
+
+── visibility · committed reads stop at the high watermark
+  ✔ plog_read(log, 0, 1 << 20, true, &out, &n) == MB_OK
+  ✔ n == 0
+  ✔ plog_read(log, 0, 1 << 20, true, &out, &n) == MB_OK
+  ✔ n == 3
+  ✔ plog_hwm(log) == 5
+  ✔ plog_hwm(log) == 5
+  ✔ plog_read(log, 6, 1 << 20, false, &out, &n) == MB_ERR_OFFSET_OUT_OF_RANGE
+
+── segments · the log rolls into several files and reads cross them
+  ✔ failed == 0
+  ✔ count_segments(dir) > 1
+  ✔ ordered
+  ✔ next == 100
+  ✔ reads > 1
+
+── replica append · replicas keep the leader offsets and reject gaps
+  ✔ plog_append_replica(log, msgs, 2) == MB_OK
+  ✔ plog_append_replica(log, &msgs[2], 1) == MB_OK
+  ✔ plog_end_offset(log) == 3
+  ✔ plog_append_replica(log, &gap, 1) == MB_ERR_OFFSET_OUT_OF_RANGE
+  ✔ plog_end_offset(log) == 3
+  ✔ plog_read(log, 0, 1 << 20, false, &out, &n) == MB_OK
+  ✔ n == 3 && out[2].timestamp_ms == 1002
+
+── wait for data · readers sleep on a condition variable until data or timeout
+  ✔ plog_wait_data(log, 0, false, 0) == MB_ERR_TIMEOUT
+  ✔ plog_wait_data(log, 0, false, 50) == MB_ERR_TIMEOUT
+  ✔ plog_wait_data(log, 0, false, 5000) == MB_OK
+  ✔ plog_wait_data(log, 0, true, 5000) == MB_OK
+  ✔ plog_hwm(log) == 2
+
+── close · closing wakes a reader that waits forever
+  ✔ arg.result == MB_ERR_SHUTTING_DOWN
+
+── concurrent append · many writers and a live reader: no gaps, repeats or torn records
+  ✔ atomic_load(&g_worker_errors) == 0
+  ✔ plog_end_offset(log) == total
+  ✔ rarg.ok
+  ✔ rarg.read == total
+
+✔ test_log: 52 de 52 checks pasaron — todo verde
+═══ test_log_recovery · partition log: reopen, torn tails, corruption and checkpoint
+
+── reopen · offsets, data and high watermark survive close and open
+  ✔ list_bases(dir, bases, 64) > 1
+  ✔ log != NULL
+  ✔ plog_start_offset(log) == 0
+  ✔ plog_end_offset(log) == 50
+  ✔ plog_hwm(log) == 30
+  ✔ verify_log(log)
+  ✔ plog_append(log, &m, 1, &base) == MB_OK
+  ✔ base == 50
+  ✔ verify_log(log)
+  ✔ log != NULL && plog_end_offset(log) == 51
+
+── empty log · an empty partition reopens and starts at offset 0
+  ✔ log != NULL
+  ✔ plog_end_offset(log) == 0 && plog_hwm(log) == 0
+  ✔ plog_append(log, &m, 1, &base) == MB_OK && base == 0
+
+── torn tail · an incomplete final record is dropped and the log keeps working
+  ✔ file_size(path) == 400
+  ✔ truncate(path, 395) == 0
+  ✔ log != NULL && plog_end_offset(log) == 9
+  ✔ file_size(path) == 360
+  ✔ plog_append(log, &m, 1, &base) == MB_OK && base == 9
+  ✔ verify_log(log)
+  ✔ log != NULL && plog_end_offset(log) == 10
+  ✔ file_size(path) == 400
+  ✔ log != NULL && plog_end_offset(log) == 10
+  ✔ file_size(path) == 400
+  ✔ verify_log(log)
+
+── corruption · a bad checksum in the last segment drops that record and what follows
+  ✔ log != NULL && plog_end_offset(log) == 4
+  ✔ file_size(path) == 160
+  ✔ verify_log(log)
+  ✔ plog_open_ex(dir, 0, SMALL_SEGMENT) == NULL
+  ✔ errno == EIO
+
+── missing segment · a gap between segment files is refused
+  ✔ n >= 3
+  ✔ remove(path) == 0
+  ✔ plog_open_ex(dir, 0, SMALL_SEGMENT) == NULL
+  ✔ errno == EIO
+
+── checkpoint · the stored high watermark is clamped to the recovered range
+  ✔ log != NULL && plog_hwm(log) == 10
+  ✔ log != NULL && plog_hwm(log) == 0
+  ✔ log != NULL && plog_hwm(log) == 0
+  ✔ remove(path) == 0
+  ✔ log != NULL && plog_hwm(log) == 0
+
+── random corruption · any flipped byte is rejected or trimmed, never a crash
+  opened: 76, rejected: 224, inconsistent: 0
+  ✔ inconsistent == 0
+  ✔ opened + rejected == 300
+  ✔ rejected > 0 && opened > 0
+
+✔ test_log_recovery: 41 de 41 checks pasaron — todo verde
+═══ test_log_retention · partition log: retention.bytes with concurrent readers
+
+── size limit · old segments are dropped and offsets keep growing
+  ✔ append_many(log, 0, 100, true) == 0
+  ✔ start > 0
+  ✔ start % PER_SEGMENT == 0
+  ✔ plog_end_offset(log) == 100
+  ✔ disk_bytes(dir) <= 1000
+  ✔ disk_bytes(dir) == (100 - start) * RECORD
+  ✔ plog_read(log, 0, 1 << 20, true, &msgs, &n) == MB_OK
+  ✔ n > 0 && msgs[0].offset == start
+  ✔ verify_from_start(log)
+  ✔ append_one(log, 100, true) == 0
+
+── broker segments · plog_open sizes segments from retention.bytes, so a 64 KiB limit drops data
+  ✔ log != NULL
+  ✔ append_many(log, 0, 5000, true) == 0
+  ✔ plog_start_offset(log) > 0
+  ✔ plog_end_offset(log) == 5000
+  ✔ disk_bytes(dir) <= limit
+  ✔ verify_from_start(log)
+
+── high watermark · nothing at or above the high watermark is dropped
+  ✔ append_many(log, 0, 60, false) == 0
+  ✔ plog_start_offset(log) == 0
+  ✔ disk_bytes(dir) == 60 * RECORD
+  ✔ plog_start_offset(log) == 30
+  ✔ verify_from_start(log)
+  ✔ plog_start_offset(log) == 48
+  ✔ disk_bytes(dir) == 12 * RECORD
+  ✔ verify_from_start(log)
+
+── no limit · retention_bytes = 0 keeps everything
+  ✔ append_many(log, 0, 120, true) == 0
+  ✔ plog_start_offset(log) == 0
+  ✔ disk_bytes(dir) == 120 * RECORD
+
+── reopen · the start offset survives a restart and a smaller limit applies on open
+  ✔ log != NULL
+  ✔ plog_start_offset(log) == start
+  ✔ plog_end_offset(log) == 100
+  ✔ plog_hwm(log) == 100
+  ✔ verify_from_start(log)
+  ✔ append_one(log, 100, true) == 0
+  ✔ log != NULL
+  ✔ plog_start_offset(log) > start
+  ✔ disk_bytes(dir) <= 300
+  ✔ verify_from_start(log)
+
+── concurrent · readers keep reading while retention drops segments under them
+  received: 9168, skipped by retention: 2832
+  ✔ atomic_load(&g_writer_errors) == 0
+  ✔ all_ok
+  ✔ plog_end_offset(log) == STRESS_MESSAGES
+  ✔ disk_bytes(dir) <= 2000
+  ✔ verify_from_start(log)
+
+── oldest segment · readers hammer the segment that retention drops next
+  reads: 7869, failed or corrupt: 0
+  ✔ errors == 0
+  ✔ reads > 0
+  ✔ bad == 0
+
+✔ test_log_retention: 45 de 45 checks pasaron — todo verde
+═══ test_metadata · cluster metadata: topics, assignment, validation and persistence
+
+── empty cluster · a fresh data directory has no topics
+  ✔ reinit(0, 3, dir) == 0
+  ✔ listed_topics() == 0
+  ✔ meta_describe("pedidos", g_text, sizeof g_text) == MB_ERR_UNKNOWN_TOPIC
+  ✔ meta_get_partition("pedidos", 0, &info) == MB_ERR_UNKNOWN_TOPIC
+
+── round-robin · leaders and replicas spread across brokers
+  ✔ reinit(0, 3, dir) == 0
+  ✔ meta_create_topic("pedidos", 3, 2, 0) == MB_OK
+  ✔ partition_is("pedidos", 0, 0, 2, p0)
+  ✔ partition_is("pedidos", 1, 1, 2, p1)
+  ✔ partition_is("pedidos", 2, 2, 2, p2)
+  ✔ meta_create_topic("pagos", 2, 3, 4096) == MB_OK
+  ✔ partition_is("pagos", 0, 1, 3, q0)
+  ✔ partition_is("pagos", 1, 2, 3, q1)
+  ✔ meta_topic_info("pagos", &info) == MB_OK
+  ✔ info.partitions == 2 && info.replication == 3 && info.retention_bytes == 4096
+  ✔ meta_get_partition("pagos", 2, &part) == MB_ERR_INVALID_ARGUMENT
+  ✔ meta_describe("pedidos", g_text, sizeof g_text) == MB_OK
+  ✔ strstr(g_text, "topic pedidos partitions=3 replication=2") != NULL
+  ✔ strstr(g_text, "partition 2 leader=2 replicas=2,0") != NULL
+  ✔ listed_topics() == 2
+  ✔ strstr(g_text, "pagos partitions=2 replication=3 retention.bytes=4096") != NULL
+
+── validation · duplicates, R > N and bad names are refused and change nothing
+  ✔ reinit(0, 3, dir) == 0
+  ✔ meta_create_topic("pedidos", 1, 1, 0) == MB_ERR_TOPIC_EXISTS
+  ✔ meta_create_topic("nuevo", 3, 4, 0) == MB_ERR_INVALID_ARGUMENT
+  ✔ meta_create_topic("nuevo", 0, 1, 0) == MB_ERR_INVALID_ARGUMENT
+  ✔ meta_create_topic("nuevo", 1, 0, 0) == MB_ERR_INVALID_ARGUMENT
+  ✔ meta_create_topic("", 1, 1, 0) == MB_ERR_INVALID_ARGUMENT
+  ✔ meta_create_topic("a b", 1, 1, 0) == MB_ERR_INVALID_ARGUMENT
+  ✔ meta_create_topic("..", 1, 1, 0) == MB_ERR_INVALID_ARGUMENT
+  ✔ meta_create_topic("a/b", 1, 1, 0) == MB_ERR_INVALID_ARGUMENT
+  ✔ meta_create_topic(long_name, 1, 1, 0) == MB_ERR_INVALID_ARGUMENT
+  ✔ listed_topics() == before
+  ✔ meta_create_topic(long_name, 1, 1, 0) == MB_OK
+
+── controller · only broker 0 creates topics until forwarding exists
+  ✔ reinit(1, 3, dir) == 0
+  ✔ meta_create_topic("pedidos", 1, 1, 0) == MB_ERR_NOT_LEADER
+  ✔ listed_topics() == 0
+
+── persistence · topics and assignments survive a restart
+  ✔ reinit(0, 3, dir) == 0
+  ✔ reinit(0, 3, dir) == 0
+  ✔ listed_topics() == before
+  ✔ partition_is("pedidos", 2, 2, 2, p2)
+  ✔ meta_topic_info("pagos", &info) == MB_OK && info.retention_bytes == 4096
+  ✔ meta_create_topic("despues", 1, 1, 0) == MB_OK
+  ✔ reinit(2, 3, dir) == 0
+  ✔ meta_topic_info("despues", &info) == MB_OK
+
+── bad metadata file · an unreadable or inconsistent file stops the broker from starting
+  ✔ refused == (int)(sizeof bad / sizeof bad[0])
+  ✔ meta_create_topic("t", 1, 1, 0) == -1
+  ✔ reinit(0, 3, dir) == 0
+  ✔ partition_is("t", 0, 2, 1, r)
+  ✔ reinit(0, 2, dir) != 0
+
+── small buffer · a full buffer tells the server to retry with a bigger one
+  ✔ reinit(0, 3, dir) == 0
+  ✔ meta_list(small, sizeof small) == MB_OK
+  ✔ strlen(small) == sizeof small - 1
+  ✔ meta_describe("pedidos", small, sizeof small) == MB_OK
+  ✔ strlen(small) == sizeof small - 1
+
+── concurrent create · the same topic is created once; distinct topics are all kept
+  ✔ reinit(0, 3, dir) == 0
+  ✔ atomic_load(&g_created) == 1
+  ✔ atomic_load(&g_exists) == SAME_TOPIC_THREADS - 1
+  ✔ atomic_load(&g_other) == 0
+  ✔ listed_topics() == expected
+  ✔ reinit(0, 3, dir) == 0
+  ✔ listed_topics() == expected
+
+── partition logs · each broker opens the logs it keeps and they survive a restart
+  ✔ reinit(0, 3, dir) == 0
+  ✔ meta_get_log("pedidos", 0) == NULL
+  ✔ meta_create_topic("pedidos", 3, 2, 0) == MB_OK
+  ✔ meta_get_log("pedidos", 0) != NULL
+  ✔ meta_get_log("pedidos", 1) == NULL
+  ✔ meta_get_log("pedidos", 2) != NULL
+  ✔ meta_get_log("pedidos", 3) == NULL
+  ✔ meta_get_log("pedidos", -1) == NULL
+  ✔ meta_get_log("otro", 0) == NULL
+  ✔ dir_exists(path)
+  ✔ !dir_exists(path)
+  ✔ plog_append(log, msgs, 3, &base) == MB_OK && base == 0
+  ✔ meta_describe("pedidos", g_text, sizeof g_text) == MB_OK
+  ✔ strstr(g_text, "partition 2 leader=2 replicas=2,0 hwm=2 leo=3") != NULL
+  ✔ strstr(g_text, "partition 1 leader=1 replicas=1,2\n") != NULL
+  ✔ reinit(0, 3, dir) == 0
+  ✔ log != NULL && plog_end_offset(log) == 3 && plog_hwm(log) == 2
+  ✔ reinit(1, 3, dir) == 0
+  ✔ meta_get_log("pedidos", 0) != NULL
+  ✔ meta_get_log("pedidos", 1) != NULL
+  ✔ meta_get_log("pedidos", 2) == NULL
+
+✔ test_metadata: 81 de 81 checks pasaron — todo verde
+═══ test_race_log · concurrent appends to one partition
+
+── unique offsets · 16 writers x 1000 messages: no gaps, repeats or torn records
+  append errors: 0, out of range: 0, duplicated offsets: 0, holes: 0, mismatches: 0
+  ✔ atomic_load(&g_append_errors) == 0
+  ✔ out_of_range == 0
+  ✔ duplicates == 0
+  ✔ holes == 0
+  ✔ end == TOTAL
+  ✔ readable
+  ✔ mismatches == 0
+
+✔ test_race_log: 7 de 7 checks pasaron — todo verde
+═══ test_replica_reset · réplica que se reinicia en el primer offset del líder
+  ✔ log != NULL
+  ✔ append_range(log, 0, 20) == MB_OK
+  ✔ segments_in(dir, &min_base) > 1
+
+── límites · nunca se reutiliza un offset
+  ✔ plog_reset_replica(log, 15) == MB_ERR_INVALID_ARGUMENT
+  ✔ plog_reset_replica(log, -1) == MB_ERR_INVALID_ARGUMENT
+  ✔ plog_end_offset(log) == 20
+
+── reinicio · el log arranca vacío en el offset del líder
+  ✔ plog_reset_replica(log, 50) == MB_OK
+  ✔ plog_start_offset(log) == 50
+  ✔ plog_end_offset(log) == 50
+  ✔ plog_hwm(log) == 50
+  ✔ segments_in(dir, &min_base) == 1
+  ✔ min_base == 50
+
+── continuidad · después del reinicio solo se aceptan offsets consecutivos
+  ✔ append_range(log, 40, 41) == MB_ERR_OFFSET_OUT_OF_RANGE
+  ✔ append_range(log, 50, 60) == MB_OK
+  ✔ plog_end_offset(log) == 60
+  ✔ plog_read(log, 0, 1u << 20, true, &msgs, &n) == MB_OK
+  ✔ n > 0 && record_is(&msgs[0], 50)
+
+── persistencia · el reinicio sobrevive a cerrar y reabrir
+  ✔ log != NULL
+  ✔ plog_start_offset(log) == 50
+  ✔ plog_end_offset(log) == 60
+  ✔ plog_hwm(log) == 60
+  ✔ all_ok
+
+✔ test_replica_reset: 22 de 22 checks pasaron — todo verde
+
+═══ test_mpi_layer · capa MPI con mensajes de juguete (3 procesos)
+mpirun  -np 3 bin/test_mpi_layer
+  ✔ test_mpi_layer: 33 checks passed on 3 ranks
+
+MPIRUN="mpirun" MPIRUN_ARGS="" bash tests/test_integration.sh
+═══ test_integration · 3 brokers with mpirun, ports 29863-29865
+
+── arranque · clúster de 3 brokers
+  ✔ los 3 brokers responden
+
+── flujo completo · crear, producir, consumir, confirmar y describir el grupo
+  ✔ topic create
+  ✔ topic list lo muestra en otro broker
+  ✔ 30 mensajes sin clave confirmados con acks=all
+  ✔ sin clave se reparten en las 3 particiones
+  ✔ el consumidor recibe los 30, cada uno una vez
+  ✔ group describe: offsets confirmados y lag 0 en las 3 particiones
+  ✔ group describe da lo mismo desde otro broker
+
+── solicitudes mal formadas · ningún broker se cae ni deja de atender
+  ✔ comando desconocido → ERR
+  ✔ PRODUCE con argumentos de menos → ERR
+  ✔ acks inválido → ERR
+  ✔ valor más grande que el máximo → ERR
+  ✔ clave más grande que el máximo → ERR
+  ✔ tópico inexistente → ERR
+  ✔ línea más larga que el límite → ERR
+  ✔ COMMIT de un miembro que no existe → ERR
+  ✔ bytes binarios → ERR o cierre
+  ✔ los 3 brokers siguen respondiendo
+  ✔ y siguen aceptando mensajes
+  ✔ el proceso del clúster sigue vivo
+
+── estrés · 60 productores a la vez sobre la misma partición
+  ✔ 1200 confirmaciones
+  ✔ todas en la misma partición
+  ✔ offsets únicos y sin huecos (0..1199)
+
+── particionado por clave · misma clave → misma partición, desde cualquier broker
+  ✔ 10 claves: cada una siempre cae en la misma partición
+  ✔ y es FNV-1a(clave) mod P
+
+── rebalanceo bajo carga · entran y salen miembros mientras se produce; al menos una vez
+  ✔ 1200 mensajes confirmados
+  ✔ al menos una vez: cada confirmado llegó a algún miembro
+  ✔ el miembro eliminado recibió mensajes antes de morir
+  ✔ los dos que quedan comparten las 4 particiones
+  ✔ y quedaron al día (lag 0)
+  ✔ ninguna partición con dos dueños a la vez (cambios de dueño por partición: 3 ≤ 4)
+
+── sintaxis del enunciado · mbcli host:port con comandos en minúscula y opciones -p -r -k --acks -g --from-beginning
+  ✔ topic create <t> -p 3 -r 2
+  ✔ topic describe <t> muestra las 3 particiones
+  ✔ produce -k cliente42 --acks all confirma 2 mensajes en la misma partición
+  ✔ consume -g --from-beginning recibe los 2
+  ✔ group describe muestra el commit (lag 0 en su partición)
+  ✔ una opción desconocida es un error de uso
+
+── retención · retention.bytes en el broker: se borran los mensajes viejos y los offsets no se reutilizan
+  ✔ topic create con retention.bytes = 16384
+  ✔ 600 mensajes de ~110 B confirmados (offsets 0..599)
+  ✔ los primeros offsets ya no existen (el primero disponible es 493 > 0)
+  ✔ y se lee del primero disponible al último sin huecos
+  ✔ el siguiente offset es 600: no se reutilizan
+
+── persistencia de commits · tras apagar y reiniciar, el grupo conserva sus offsets confirmados
+  ✔ hay commits antes del reinicio
+  ✔ shutdown ordenado
+  ✔ el clúster arranca de nuevo sobre los mismos datos
+  ✔ group describe da los mismos offsets confirmados
+  ✔ el grupo sigue desde sus commits: solo recibe los 3 nuevos
+
+── apagado · shutdown ordenado del clúster
+  ✔ shutdown termina el clúster
+  ✔ mpirun sale con código 0
+
+✔ test_integration: 49 de 49 checks pasaron — todo verde
+
+MPIRUN="mpirun" MPIRUN_ARGS="" bash tests/test_cluster.sh
+═══ test_cluster · 3 brokers with mpirun, ports 28874-28876
+    data: /tmp/mb_cluster.3IJ8mg   replica timeout: 4000 ms
+
+── arranque · cada broker atiende en su puerto
+  ✔ los 3 brokers responden
+
+── metadatos · topic create se reenvía al controlador y se difunde a todos
+  ✔ topic create desde un broker que no es el controlador
+  ✔ todos los brokers ven los mismos líderes y réplicas
+  ✔ crear un tópico existente falla
+  ✔ replicación mayor que N falla
+
+── produce acks=all · reenvío al líder por MPI, orden y offsets consecutivos
+  ✔ partición 0: 100 mensajes confirmados en orden (offsets 0..99)
+  ✔ partición 1: 100 mensajes confirmados en orden (offsets 0..99)
+  ✔ partición 2: 100 mensajes confirmados en orden (offsets 0..99)
+  ✔ acks=1 confirma offsets 100..119 en la partición 0
+  ✔ acks=0 no imprime offsets
+  ✔ acks=0 también queda replicado (HWM = LEO = 140)
+
+── concurrencia · 6 productores en 3 brokers sobre la misma partición
+  ✔ 300 confirmaciones
+  ✔ offsets únicos y sin huecos (100..399)
+
+── visibilidad · un consumidor nunca ve mensajes en o sobre el HWM
+  ✔ 10 mensajes replicados antes de la pausa
+  ✔ acks=1 confirma el offset 10 con una réplica en pausa
+  ✔ el HWM no pasa a la réplica en pausa (hwm=10, leo=11)
+  ✔ el consumidor recibe exactamente los 10 confirmados
+  ✔ y ninguno en o sobre el HWM
+  ✔ la réplica en pausa sale del ISR por tiempo
+  ✔ sin ella el HWM avanza hasta el LEO (11)
+  ✔ ahora el mensaje 10 es visible
+
+── durabilidad · acks=all sigue confirmando con el broker 2 en pausa
+  ✔ partición 0 (líder 0): 50 confirmados desde el offset 140
+  ✔ partición 1 (líder 1): 50 confirmados desde el offset 400
+  ✔ partición 2: su líder está en pausa y la escritura se rechaza
+  ✔ el rechazo es rápido (menos de 3 s)
+
+── reanudación · el broker 2 se pone al día y vuelve al ISR
+  ✔ orders/0: ISR completo de nuevo y HWM = LEO
+  ✔ orders/1: ISR completo de nuevo y HWM = LEO
+  ✔ orders/2: ISR completo de nuevo y HWM = LEO
+  ✔ vis/0: ISR completo de nuevo y HWM = LEO
+  ✔ el broker reanudado vuelve a atender productores (30 confirmados)
+
+── apagado ordenado · shutdown llega a todos, guarda todo y libera MPI
+  ✔ shutdown desde el broker 2 termina el clúster
+  ✔ mpirun sale con código 0
+  ✔ los 3 brokers reportan que se detuvieron
+  ✔ no queda ningún brokerd de esta prueba
+
+── consistencia de réplicas · los logs del ISR son idénticos byte a byte hasta el HWM
+  ✔ orders/0: las 3 réplicas tienen los mismos 190 registros
+  ✔ orders/0: y sus archivos de segmento son idénticos
+  ✔ orders/1: las 3 réplicas tienen los mismos 450 registros
+  ✔ orders/1: y sus archivos de segmento son idénticos
+  ✔ orders/2: las 3 réplicas tienen los mismos 130 registros
+  ✔ orders/2: y sus archivos de segmento son idénticos
+  ✔ vis/0: las 3 réplicas tienen los mismos 11 registros
+
+── persistencia · tras reiniciar, el clúster conserva tópicos, logs y HWM
+  ✔ el clúster arranca de nuevo sobre los mismos datos
+  ✔ orders/0: HWM conservado (190)
+  ✔ orders/1: HWM conservado (450)
+  ✔ orders/2: HWM conservado (130)
+  ✔ orders/0: un consumidor nuevo lee los 190 mensajes en orden
+  ✔ orders/1: un consumidor nuevo lee los 450 mensajes en orden
+  ✔ orders/2: un consumidor nuevo lee los 130 mensajes en orden
+  ✔ todos los mensajes acks=all del inicio siguen ahí
+  ✔ los offsets continúan, no se reutilizan (190)
+  ✔ segundo apagado ordenado
+  ✔ mpirun sale con código 0
+
+✔ test_cluster: 52 de 52 checks pasaron — todo verde
+
+═══ SUITE COMPLETE — any ✘ marks the exit code
+==========================================================
+ [✔] make test passed on kura-1c.cnca
+==========================================================

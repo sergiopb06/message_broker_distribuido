@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
-  <rect width="700" height="420" fill="#ffffff" rx="8"/>
-  <text x="350.0" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Efficiency E(p) - partitions</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 748 420" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+  <rect width="748" height="420" fill="#ffffff" rx="8"/>
+  <text x="374.0" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Efficiency E(p) - partitions</text>
   <line x1="80" y1="360.0" x2="560" y2="360.0" stroke="#e5e7eb" stroke-width="1"/>
   <text x="68" y="364.0" text-anchor="end" font-size="11" fill="#6b7280">0.00</text>
   <line x1="80" y1="300.0" x2="560" y2="300.0" stroke="#e5e7eb" stroke-width="1"/>
@@ -26,12 +26,36 @@
   <line x1="80" y1="60" x2="80" y2="360" stroke="#9ca3af" stroke-width="1.5"/>
   <line x1="80" y1="360" x2="560" y2="360" stroke="#9ca3af" stroke-width="1.5"/>
   <line x1="80" y1="87.3" x2="560" y2="87.3" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,4"/>
-  <path d="M 80.0 87.3 L 240.0 204.4 L 400.0 251.3 L 560.0 306.1" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <path d="M 80.0 87.3 L 240.0 216.1 L 400.0 268.4 L 560.0 310.4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
   <circle cx="80.0" cy="87.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="240.0" cy="204.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="400.0" cy="251.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="560.0" cy="306.1" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <line x1="575" y1="70" x2="595" y2="70" stroke="#2563eb" stroke-width="2.5"/>
-  <circle cx="585" cy="70" r="3.5" fill="#2563eb"/>
-  <text x="602" y="74" font-size="11" fill="#374151">steamdeck (1n)</text>
+  <circle cx="240.0" cy="216.1" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="268.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="310.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="70" x2="611" y2="70" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="593.0" cy="70" r="3.5" fill="#2563eb"/>
+  <text x="618" y="74" font-size="11" fill="#374151">kabre-4n (4n)</text>
+  <path d="M 80.0 87.3 L 240.0 168.1 L 400.0 221.4 L 560.0 292.9" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+  <circle cx="80.0" cy="87.3" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="168.1" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="221.4" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="292.9" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="94" x2="611" y2="94" stroke="#ea580c" stroke-width="2.5"/>
+  <circle cx="593.0" cy="94" r="3.5" fill="#ea580c"/>
+  <text x="618" y="98" font-size="11" fill="#374151">kabre-4n-64prod (4n)</text>
+  <path d="M 80.0 87.3 L 240.0 201.2 L 400.0 255.4 L 560.0 309.8" fill="none" stroke="#10b981" stroke-width="2.5"/>
+  <circle cx="80.0" cy="87.3" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="201.2" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="255.4" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="309.8" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="118" x2="611" y2="118" stroke="#10b981" stroke-width="2.5"/>
+  <circle cx="593.0" cy="118" r="3.5" fill="#10b981"/>
+  <text x="618" y="122" font-size="11" fill="#374151">local (1n)</text>
+  <path d="M 80.0 87.3 L 240.0 210.9 L 400.0 248.8 L 560.0 305.4" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+  <circle cx="80.0" cy="87.3" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="210.9" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="248.8" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="305.4" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="142" x2="611" y2="142" stroke="#9333ea" stroke-width="2.5"/>
+  <circle cx="593.0" cy="142" r="3.5" fill="#9333ea"/>
+  <text x="618" y="146" font-size="11" fill="#374151">local-64prod (1n)</text>
 </svg>
