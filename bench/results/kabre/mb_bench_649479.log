@@ -1,0 +1,247 @@
+==========================================================
+ Message broker: benchmark battery (up to 4 brokers, 4 node(s))
+ Date:      Sat Nov 28 17:43:56 CST 2026
+ Job:       649479 (4 node(s): kura-0d.cnca,kura-1c.cnca,kura-2b.cnca,kura-2c.cnca)
+ Batch host kura-0d.cnca, 8 CPUs
+ Directory: /home/curso-1018/message_broker_distribuido
+ [i] gcc:    gcc (GCC) 12.4.0
+ [i] mpicc:  /opt/tools/openmpi-4.1.6-pmi2/bin/mpicc
+ [i] mpirun: /home/curso-1018/message_broker_distribuido/scripts/kabre/srun_launch.sh (openmpi)
+ [i] Open MPI 4.1.6, Thread support: posix (MPI_THREAD_MULTIPLE: yes, OPAL support: yes, OMPI progress: no, ORTE progress: yes, Event lib: yes)
+ [i] python: Python 3.9.19
+==========================================================
+[build] make clean all
+mkdir -p build
+mkdir -p bin
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/brokerd.o src/broker/brokerd.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/groups.o src/broker/groups.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/net_util.o src/broker/net_util.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/protocol.o src/broker/protocol.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/metadata.o src/cluster/metadata.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mpi_layer.o src/cluster/mpi_layer.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/replication.o src/cluster/replication.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/job_queue.o src/cluster/job_queue.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/log.o src/storage/log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/fsutil.o src/storage/fsutil.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mbcli.o src/client/mbcli.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/client.o src/client/client.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mbbench.o src/bench/mbbench.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log.o tests/test_log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log_recovery.o tests/test_log_recovery.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log_retention.o tests/test_log_retention.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_metadata.o tests/test_metadata.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_race_log.o tests/test_race_log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_replica_reset.o tests/test_replica_reset.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_mpi_layer.o tests/test_mpi_layer.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mb_logdump.o tests/mb_logdump.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/brokerd build/brokerd.o build/groups.o build/net_util.o build/protocol.o build/metadata.o build/mpi_layer.o build/replication.o build/job_queue.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mbcli build/mbcli.o build/client.o build/net_util.o build/protocol.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mbbench build/mbbench.o build/client.o build/net_util.o build/protocol.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log build/test_log.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log_recovery build/test_log_recovery.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log_retention build/test_log_retention.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_metadata build/test_metadata.o build/metadata.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_race_log build/test_race_log.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_replica_reset build/test_replica_reset.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_mpi_layer build/test_mpi_layer.o build/mpi_layer.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mb_logdump build/mb_logdump.o build/log.o build/fsutil.o
+[map] brokers on: 11.0.0.133 11.0.0.136 11.0.0.139 11.0.0.140 
+═══ message broker benchmark · brokers partitions hot consumers replication · 4 node(s)
+    output: /home/curso-1018/message_broker_distribuido/bench/results/bench_kabre-4n_20261128_174358.csv
+
+── brokers
+  brokers     1        rep=1    125984.3 msg/s  consume   125936.5 msg/s  p50   0.047 ms  p99   0.197 ms
+  brokers     1        rep=2    126984.1 msg/s  consume   127071.9 msg/s  p50   0.046 ms  p99   0.178 ms
+  brokers     1        rep=3    129032.3 msg/s  consume   128594.4 msg/s  p50   0.046 ms  p99   0.182 ms
+  brokers     1        rep=4    128000.0 msg/s  consume   127842.0 msg/s  p50   0.046 ms  p99   0.180 ms
+  brokers     1        rep=5    123076.9 msg/s  consume   123491.8 msg/s  p50   0.046 ms  p99   0.179 ms
+  brokers     2        rep=1     62500.0 msg/s  consume    62480.9 msg/s  p50   0.126 ms  p99   0.217 ms
+  brokers     2        rep=2     58608.1 msg/s  consume    58563.0 msg/s  p50   0.138 ms  p99   0.225 ms
+  brokers     2        rep=3     60836.5 msg/s  consume    23502.4 msg/s  p50   0.126 ms  p99   0.206 ms
+  brokers     2        rep=4     62015.5 msg/s  consume    61810.9 msg/s  p50   0.126 ms  p99   0.221 ms
+  brokers     2        rep=5     50156.7 msg/s  consume    39910.9 msg/s  p50   0.143 ms  p99   0.237 ms
+  brokers     3        rep=1     56338.0 msg/s  consume    56236.1 msg/s  p50   0.155 ms  p99   0.212 ms
+  brokers     3        rep=2     59925.1 msg/s  consume    59805.7 msg/s  p50   0.145 ms  p99   0.201 ms
+  brokers     3        rep=3     62256.8 msg/s  consume    62252.8 msg/s  p50   0.141 ms  p99   0.195 ms
+  brokers     3        rep=4     54982.8 msg/s  consume    20636.0 msg/s  p50   0.148 ms  p99   0.247 ms
+  brokers     3        rep=5     61538.5 msg/s  consume    61326.8 msg/s  p50   0.142 ms  p99   0.200 ms
+  brokers     4        rep=1     67226.9 msg/s  consume    67094.0 msg/s  p50   0.130 ms  p99   0.169 ms
+  brokers     4        rep=2     57554.0 msg/s  consume    31797.2 msg/s  p50   0.149 ms  p99   0.196 ms
+  brokers     4        rep=3     55363.3 msg/s  consume    38871.2 msg/s  p50   0.155 ms  p99   0.207 ms
+  brokers     4        rep=4     65040.7 msg/s  consume    65101.4 msg/s  p50   0.133 ms  p99   0.176 ms
+  brokers     4        rep=5     66390.0 msg/s  consume    66298.5 msg/s  p50   0.131 ms  p99   0.174 ms
+
+── partitions
+  partitions  1        rep=1     53872.1 msg/s  consume    53741.7 msg/s  p50   0.142 ms  p99   0.230 ms
+  partitions  1        rep=2     57554.0 msg/s  consume    57422.6 msg/s  p50   0.132 ms  p99   0.223 ms
+  partitions  1        rep=3     56140.4 msg/s  consume    56045.6 msg/s  p50   0.134 ms  p99   0.190 ms
+  partitions  1        rep=4     58823.5 msg/s  consume    58692.3 msg/s  p50   0.133 ms  p99   0.185 ms
+  partitions  1        rep=5     52117.3 msg/s  consume    52064.0 msg/s  p50   0.146 ms  p99   0.241 ms
+  partitions  2        rep=1     45977.0 msg/s  consume    45908.3 msg/s  p50   0.168 ms  p99   0.225 ms
+  partitions  2        rep=2     59259.3 msg/s  consume    59247.7 msg/s  p50   0.132 ms  p99   0.200 ms
+  partitions  2        rep=3     66666.7 msg/s  consume    66431.1 msg/s  p50   0.122 ms  p99   0.198 ms
+  partitions  2        rep=4     50793.7 msg/s  consume    50777.4 msg/s  p50   0.155 ms  p99   0.209 ms
+  partitions  2        rep=5     61538.5 msg/s  consume    61409.9 msg/s  p50   0.130 ms  p99   0.210 ms
+  partitions  3        rep=1     45714.3 msg/s  consume    20486.8 msg/s  p50   0.166 ms  p99   0.276 ms
+  partitions  3        rep=2     56939.5 msg/s  consume    56887.6 msg/s  p50   0.153 ms  p99   0.207 ms
+  partitions  3        rep=3     58394.2 msg/s  consume    58329.6 msg/s  p50   0.149 ms  p99   0.211 ms
+  partitions  3        rep=4     54421.8 msg/s  consume    54401.2 msg/s  p50   0.157 ms  p99   0.227 ms
+  partitions  3        rep=5     56537.1 msg/s  consume    56435.6 msg/s  p50   0.155 ms  p99   0.208 ms
+  partitions  6        rep=1     65306.1 msg/s  consume    65013.3 msg/s  p50   0.135 ms  p99   0.183 ms
+  partitions  6        rep=2     53872.1 msg/s  consume    53886.2 msg/s  p50   0.156 ms  p99   0.251 ms
+  partitions  6        rep=3     54607.5 msg/s  consume    54399.2 msg/s  p50   0.159 ms  p99   0.220 ms
+  partitions  6        rep=4     63241.1 msg/s  consume    63211.4 msg/s  p50   0.138 ms  p99   0.192 ms
+  partitions  6        rep=5     61302.7 msg/s  consume    61051.7 msg/s  p50   0.144 ms  p99   0.197 ms
+
+── hot
+  hot         0        rep=1     69264.1 msg/s  consume        0.0 msg/s  p50   0.129 ms  p99   0.170 ms
+  hot         0        rep=2     70484.6 msg/s  consume        0.0 msg/s  p50   0.127 ms  p99   0.167 ms
+  hot         0        rep=3     67510.5 msg/s  consume        0.0 msg/s  p50   0.131 ms  p99   0.173 ms
+  hot         0        rep=4     70796.5 msg/s  consume        0.0 msg/s  p50   0.125 ms  p99   0.168 ms
+  hot         0        rep=5     68965.5 msg/s  consume        0.0 msg/s  p50   0.129 ms  p99   0.169 ms
+  hot         25       rep=1     63241.1 msg/s  consume        0.0 msg/s  p50   0.133 ms  p99   0.176 ms
+  hot         25       rep=2     64777.3 msg/s  consume        0.0 msg/s  p50   0.131 ms  p99   0.171 ms
+  hot         25       rep=3     72398.2 msg/s  consume        0.0 msg/s  p50   0.122 ms  p99   0.173 ms
+  hot         25       rep=4     66666.7 msg/s  consume        0.0 msg/s  p50   0.129 ms  p99   0.175 ms
+  hot         25       rep=5     66666.7 msg/s  consume        0.0 msg/s  p50   0.130 ms  p99   0.173 ms
+  hot         50       rep=1     69264.1 msg/s  consume        0.0 msg/s  p50   0.122 ms  p99   0.170 ms
+  hot         50       rep=2     63241.1 msg/s  consume        0.0 msg/s  p50   0.132 ms  p99   0.174 ms
+  hot         50       rep=3     66390.0 msg/s  consume        0.0 msg/s  p50   0.126 ms  p99   0.169 ms
+  hot         50       rep=4     67510.5 msg/s  consume        0.0 msg/s  p50   0.126 ms  p99   0.174 ms
+  hot         50       rep=5     65306.1 msg/s  consume        0.0 msg/s  p50   0.128 ms  p99   0.172 ms
+  hot         75       rep=1     59259.3 msg/s  consume        0.0 msg/s  p50   0.137 ms  p99   0.180 ms
+  hot         75       rep=2     62745.1 msg/s  consume        0.0 msg/s  p50   0.131 ms  p99   0.175 ms
+  hot         75       rep=3     63492.1 msg/s  consume        0.0 msg/s  p50   0.126 ms  p99   0.177 ms
+  hot         75       rep=4     62992.1 msg/s  consume        0.0 msg/s  p50   0.128 ms  p99   0.170 ms
+  hot         75       rep=5     67796.6 msg/s  consume        0.0 msg/s  p50   0.120 ms  p99   0.160 ms
+  hot         100      rep=1     61776.1 msg/s  consume        0.0 msg/s  p50   0.126 ms  p99   0.159 ms
+  hot         100      rep=2     61068.7 msg/s  consume        0.0 msg/s  p50   0.128 ms  p99   0.173 ms
+  hot         100      rep=3     66390.0 msg/s  consume        0.0 msg/s  p50   0.119 ms  p99   0.149 ms
+  hot         100      rep=4     60836.5 msg/s  consume        0.0 msg/s  p50   0.129 ms  p99   0.163 ms
+  hot         100      rep=5     61302.7 msg/s  consume        0.0 msg/s  p50   0.127 ms  p99   0.168 ms
+
+── consumers
+  consumers   1        rep=1         0.0 msg/s  consume   159176.2 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   1        rep=2         0.0 msg/s  consume   162799.2 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   1        rep=3         0.0 msg/s  consume   135446.6 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   1        rep=4         0.0 msg/s  consume   164082.2 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   1        rep=5         0.0 msg/s  consume   134979.0 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   2        rep=1         0.0 msg/s  consume   254787.2 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   2        rep=2         0.0 msg/s  consume   236337.6 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   2        rep=3         0.0 msg/s  consume   248400.8 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   2        rep=4         0.0 msg/s  consume   259657.0 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   2        rep=5         0.0 msg/s  consume   252165.8 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   3        rep=1         0.0 msg/s  consume   266524.0 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   3        rep=2         0.0 msg/s  consume   353124.8 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   3        rep=3         0.0 msg/s  consume   163926.0 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   3        rep=4         0.0 msg/s  consume   330333.2 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   3        rep=5         0.0 msg/s  consume   263089.8 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   4        rep=1         0.0 msg/s  consume   221273.2 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   4        rep=2         0.0 msg/s  consume   293990.0 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   4        rep=3         0.0 msg/s  consume   477361.6 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   4        rep=4         0.0 msg/s  consume   235672.4 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   4        rep=5         0.0 msg/s  consume   302528.4 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   6        rep=1         0.0 msg/s  consume   266032.0 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   6        rep=2         0.0 msg/s  consume   314880.8 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   6        rep=3         0.0 msg/s  consume   275357.6 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   6        rep=4         0.0 msg/s  consume   346478.4 msg/s  p50   0.000 ms  p99   0.000 ms
+  consumers   6        rep=5         0.0 msg/s  consume   328773.2 msg/s  p50   0.000 ms  p99   0.000 ms
+
+── replication
+  replication R1-0     rep=1    111111.1 msg/s  consume        0.0 msg/s  p50   0.036 ms  p99   0.045 ms
+  replication R1-0     rep=2     47904.2 msg/s  consume        0.0 msg/s  p50   0.081 ms  p99   0.100 ms
+  replication R1-0     rep=3     62992.1 msg/s  consume        0.0 msg/s  p50   0.063 ms  p99   0.077 ms
+  replication R1-0     rep=4    109589.0 msg/s  consume        0.0 msg/s  p50   0.036 ms  p99   0.044 ms
+  replication R1-0     rep=5     48484.8 msg/s  consume        0.0 msg/s  p50   0.081 ms  p99   0.100 ms
+  replication R1-1     rep=1     73394.5 msg/s  consume        0.0 msg/s  p50   0.051 ms  p99   0.073 ms
+  replication R1-1     rep=2    102564.1 msg/s  consume        0.0 msg/s  p50   0.038 ms  p99   0.053 ms
+  replication R1-1     rep=3     52631.6 msg/s  consume        0.0 msg/s  p50   0.071 ms  p99   0.090 ms
+  replication R1-1     rep=4     65040.7 msg/s  consume        0.0 msg/s  p50   0.054 ms  p99   0.074 ms
+  replication R1-1     rep=5    102564.1 msg/s  consume        0.0 msg/s  p50   0.038 ms  p99   0.053 ms
+  replication R1-ALL   rep=1     50000.0 msg/s  consume        0.0 msg/s  p50   0.078 ms  p99   0.097 ms
+  replication R1-ALL   rep=2     61538.5 msg/s  consume        0.0 msg/s  p50   0.054 ms  p99   0.083 ms
+  replication R1-ALL   rep=3     98765.4 msg/s  consume        0.0 msg/s  p50   0.040 ms  p99   0.054 ms
+  replication R1-ALL   rep=4     44692.7 msg/s  consume        0.0 msg/s  p50   0.084 ms  p99   0.127 ms
+  replication R1-ALL   rep=5     69565.2 msg/s  consume        0.0 msg/s  p50   0.053 ms  p99   0.075 ms
+  replication R2-0     rep=1    105263.2 msg/s  consume        0.0 msg/s  p50   0.038 ms  p99   0.058 ms
+  replication R2-0     rep=2     49079.8 msg/s  consume        0.0 msg/s  p50   0.079 ms  p99   0.095 ms
+  replication R2-0     rep=3     63492.1 msg/s  consume        0.0 msg/s  p50   0.062 ms  p99   0.074 ms
+  replication R2-0     rep=4    103896.1 msg/s  consume        0.0 msg/s  p50   0.038 ms  p99   0.061 ms
+  replication R2-0     rep=5     50632.9 msg/s  consume        0.0 msg/s  p50   0.077 ms  p99   0.094 ms
+  replication R2-1     rep=1     66115.7 msg/s  consume        0.0 msg/s  p50   0.057 ms  p99   0.080 ms
+  replication R2-1     rep=2     91954.0 msg/s  consume        0.0 msg/s  p50   0.043 ms  p99   0.062 ms
+  replication R2-1     rep=3     48780.5 msg/s  consume        0.0 msg/s  p50   0.076 ms  p99   0.116 ms
+  replication R2-1     rep=4     68376.1 msg/s  consume        0.0 msg/s  p50   0.054 ms  p99   0.077 ms
+  replication R2-1     rep=5     98765.4 msg/s  consume        0.0 msg/s  p50   0.040 ms  p99   0.058 ms
+  replication R2-ALL   rep=1      5718.4 msg/s  consume        0.0 msg/s  p50   0.701 ms  p99   0.812 ms
+  replication R2-ALL   rep=2      6420.5 msg/s  consume        0.0 msg/s  p50   0.491 ms  p99   0.514 ms
+  replication R2-ALL   rep=3      4987.5 msg/s  consume        0.0 msg/s  p50   0.798 ms  p99   0.931 ms
+  replication R2-ALL   rep=4      5015.7 msg/s  consume        0.0 msg/s  p50   0.787 ms  p99   0.927 ms
+  replication R2-ALL   rep=5      5012.5 msg/s  consume        0.0 msg/s  p50   0.593 ms  p99   0.624 ms
+  replication R3-0     rep=1    103896.1 msg/s  consume        0.0 msg/s  p50   0.038 ms  p99   0.063 ms
+  replication R3-0     rep=2     53333.3 msg/s  consume        0.0 msg/s  p50   0.073 ms  p99   0.089 ms
+  replication R3-0     rep=3     57142.9 msg/s  consume        0.0 msg/s  p50   0.063 ms  p99   0.078 ms
+  replication R3-0     rep=4    103896.1 msg/s  consume        0.0 msg/s  p50   0.038 ms  p99   0.060 ms
+  replication R3-0     rep=5     51282.1 msg/s  consume        0.0 msg/s  p50   0.075 ms  p99   0.092 ms
+  replication R3-1     rep=1     64000.0 msg/s  consume        0.0 msg/s  p50   0.055 ms  p99   0.077 ms
+  replication R3-1     rep=2     96385.5 msg/s  consume        0.0 msg/s  p50   0.041 ms  p99   0.060 ms
+  replication R3-1     rep=3     49689.4 msg/s  consume        0.0 msg/s  p50   0.078 ms  p99   0.104 ms
+  replication R3-1     rep=4     65040.7 msg/s  consume        0.0 msg/s  p50   0.056 ms  p99   0.077 ms
+  replication R3-1     rep=5     98765.4 msg/s  consume        0.0 msg/s  p50   0.040 ms  p99   0.057 ms
+  replication R3-ALL   rep=1      1948.8 msg/s  consume        0.0 msg/s  p50   1.925 ms  p99   2.139 ms
+  replication R3-ALL   rep=2      2133.3 msg/s  consume        0.0 msg/s  p50   1.657 ms  p99   2.000 ms
+  replication R3-ALL   rep=3      2283.8 msg/s  consume        0.0 msg/s  p50   1.739 ms  p99   1.930 ms
+  replication R3-ALL   rep=4      1997.0 msg/s  consume        0.0 msg/s  p50   1.845 ms  p99   1.988 ms
+  replication R3-ALL   rep=5      1683.9 msg/s  consume        0.0 msg/s  p50   2.267 ms  p99   2.547 ms
+
+✔ results in /home/curso-1018/message_broker_distribuido/bench/results/bench_kabre-4n_20261128_174358.csv (0 failures)
+
+═══ bench_kabre-4n_20261128_174358.csv · kabre-4n · cpu Intel(R) Xeon(R) Silver 4316 CPU @ 2.30GHz x 8
+
+── brokers · N brokers, N partitions (R=1, acks=1) · kabre-4n (4 node(s))
+    p runs      msg/s   S(p)   E(p)   e(p)  Amdahl   p50 ms   p99 ms
+    1    5   126984.1   1.00   1.00           1.00    0.046    0.180
+    2    5    60836.5   0.48   0.24  3.175    1.00    0.126    0.221
+    3    5    59925.1   0.47   0.16  2.679    1.00    0.145    0.201
+    4    5    65040.7   0.51   0.13  2.270    1.00    0.133    0.176
+  Amdahl: parallel fraction f = 0.000, serial 1-f = 1.000, speedup bound 1.0
+
+── consumers · consumer group of C members · kabre-4n (4 node(s))
+    p runs      msg/s   S(p)   E(p)   e(p)  Amdahl   p50 ms   p99 ms
+    1    5   159176.2   1.00   1.00           1.00    0.000    0.000
+    2    5   252165.8   1.58   0.79  0.262    1.44    0.000    0.000
+    3    5   266524.0   1.67   0.56  0.396    1.68    0.000    0.000
+    4    5   293990.0   1.85   0.46  0.389    1.84    0.000    0.000
+    6    5   314880.8   1.98   0.33  0.407    2.03    0.000    0.000
+  Amdahl: parallel fraction f = 0.608, serial 1-f = 0.392, speedup bound 2.5
+
+── hot · share of messages with the same key (3 brokers, 3 partitions) · kabre-4n (4 node(s))
+    hot % runs      msg/s     MB/s relative   p50 ms   p99 ms  p50 x
+        0    5    69264.1   16.910     1.00    0.129    0.169   1.00
+       25    5    66666.7   16.276     0.96    0.130    0.173   1.01
+       50    5    66390.0   16.209     0.96    0.126    0.172   0.98
+       75    5    62992.1   15.379     0.91    0.128    0.175   0.99
+      100    5    61302.7   14.966     0.89    0.127    0.163   0.98
+
+── partitions · 3 brokers, P partitions (R=1, acks=1) · kabre-4n (4 node(s))
+    p runs      msg/s   S(p)   E(p)   e(p)  Amdahl   p50 ms   p99 ms
+    1    5    56140.4   1.00   1.00           1.00    0.134    0.223
+    2    5    59259.3   1.06   0.53  0.895    1.04    0.132    0.209
+    3    5    56537.1   1.01   0.34  0.989    1.05    0.155    0.211
+    6    5    61302.7   1.09   0.18  0.899    1.07    0.144    0.197
+  Amdahl: parallel fraction f = 0.075, serial 1-f = 0.925, speedup bound 1.1
+
+── replication · replication cost (3 brokers, 1 partition) · kabre-4n (4 node(s))
+    param runs      msg/s     MB/s relative   p50 ms   p99 ms  p50 x
+     R1-0    5    62992.1   15.379     1.00    0.063    0.077   1.00
+     R1-1    5    73394.5   17.919     1.17    0.051    0.073   0.81
+   R1-ALL    5    61538.5   15.024     0.98    0.054    0.083   0.86
+     R2-0    5    63492.1   15.501     1.01    0.062    0.074   0.98
+     R2-1    5    68376.1   16.693     1.09    0.054    0.077   0.86
+   R2-ALL    5     5015.7    1.225     0.08    0.701    0.812  11.13
+     R3-0    5    57142.9   13.951     0.91    0.063    0.078   1.00
+     R3-1    5    65040.7   15.879     1.03    0.055    0.077   0.87
+   R3-ALL    5     1997.0    0.488     0.03    1.845    2.000  29.29
+==========================================================
+ [✔] benchmark done: bench/results/
+==========================================================

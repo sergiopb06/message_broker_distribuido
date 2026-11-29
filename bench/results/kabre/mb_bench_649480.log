@@ -1,0 +1,152 @@
+==========================================================
+ Message broker: benchmark battery (up to 4 brokers, 4 node(s))
+ Date:      Sat Nov 28 17:48:04 CST 2026
+ Job:       649480 (4 node(s): kura-0d.cnca,kura-1c.cnca,kura-2b.cnca,kura-2c.cnca)
+ Batch host kura-0d.cnca, 8 CPUs
+ Directory: /home/curso-1018/message_broker_distribuido
+ [i] gcc:    gcc (GCC) 12.4.0
+ [i] mpicc:  /opt/tools/openmpi-4.1.6-pmi2/bin/mpicc
+ [i] mpirun: /home/curso-1018/message_broker_distribuido/scripts/kabre/srun_launch.sh (openmpi)
+ [i] Open MPI 4.1.6, Thread support: posix (MPI_THREAD_MULTIPLE: yes, OPAL support: yes, OMPI progress: no, ORTE progress: yes, Event lib: yes)
+ [i] python: Python 3.9.19
+==========================================================
+[build] make clean all
+mkdir -p build
+mkdir -p bin
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/brokerd.o src/broker/brokerd.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/groups.o src/broker/groups.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/net_util.o src/broker/net_util.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/protocol.o src/broker/protocol.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/metadata.o src/cluster/metadata.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mpi_layer.o src/cluster/mpi_layer.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/replication.o src/cluster/replication.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/job_queue.o src/cluster/job_queue.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/log.o src/storage/log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/fsutil.o src/storage/fsutil.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mbcli.o src/client/mbcli.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/client.o src/client/client.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mbbench.o src/bench/mbbench.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log.o tests/test_log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log_recovery.o tests/test_log_recovery.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log_retention.o tests/test_log_retention.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_metadata.o tests/test_metadata.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_race_log.o tests/test_race_log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_replica_reset.o tests/test_replica_reset.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_mpi_layer.o tests/test_mpi_layer.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mb_logdump.o tests/mb_logdump.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/brokerd build/brokerd.o build/groups.o build/net_util.o build/protocol.o build/metadata.o build/mpi_layer.o build/replication.o build/job_queue.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mbcli build/mbcli.o build/client.o build/net_util.o build/protocol.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mbbench build/mbbench.o build/client.o build/net_util.o build/protocol.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log build/test_log.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log_recovery build/test_log_recovery.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log_retention build/test_log_retention.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_metadata build/test_metadata.o build/metadata.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_race_log build/test_race_log.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_replica_reset build/test_replica_reset.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_mpi_layer build/test_mpi_layer.o build/mpi_layer.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mb_logdump build/mb_logdump.o build/log.o build/fsutil.o
+[map] brokers on: 11.0.0.133 11.0.0.136 11.0.0.139 11.0.0.140 
+═══ message broker benchmark · brokers partitions hot · 4 node(s)
+    output: /home/curso-1018/message_broker_distribuido/bench/results/bench_kabre-4n-p64_20261128_174807.csv
+
+── brokers
+  brokers     1        rep=1    156670.7 msg/s  consume    88141.5 msg/s  p50   0.303 ms  p99   1.979 ms
+  brokers     1        rep=2    158612.1 msg/s  consume    86854.8 msg/s  p50   0.304 ms  p99   1.767 ms
+  brokers     1        rep=3    156097.6 msg/s  consume    89103.2 msg/s  p50   0.304 ms  p99   1.904 ms
+  brokers     1        rep=4    156097.6 msg/s  consume    87228.0 msg/s  p50   0.306 ms  p99   2.014 ms
+  brokers     1        rep=5    157248.2 msg/s  consume    87508.6 msg/s  p50   0.307 ms  p99   1.796 ms
+  brokers     2        rep=1    147465.4 msg/s  consume   147423.0 msg/s  p50   0.381 ms  p99   1.312 ms
+  brokers     2        rep=2    149882.9 msg/s  consume   149709.8 msg/s  p50   0.391 ms  p99   1.352 ms
+  brokers     2        rep=3    137634.4 msg/s  consume   137524.0 msg/s  p50   0.352 ms  p99   1.587 ms
+  brokers     2        rep=4    161616.2 msg/s  consume   161596.0 msg/s  p50   0.359 ms  p99   1.341 ms
+  brokers     2        rep=5    148837.2 msg/s  consume   148693.1 msg/s  p50   0.370 ms  p99   1.266 ms
+  brokers     3        rep=1    186046.5 msg/s  consume   185944.4 msg/s  p50   0.327 ms  p99   0.997 ms
+  brokers     3        rep=2    187683.3 msg/s  consume   187777.2 msg/s  p50   0.334 ms  p99   0.951 ms
+  brokers     3        rep=3    190476.2 msg/s  consume   190478.7 msg/s  p50   0.329 ms  p99   0.929 ms
+  brokers     3        rep=4    188235.3 msg/s  consume   131872.6 msg/s  p50   0.319 ms  p99   1.001 ms
+  brokers     3        rep=5    192481.2 msg/s  consume   192502.4 msg/s  p50   0.321 ms  p99   0.942 ms
+  brokers     4        rep=1    216582.1 msg/s  consume   216643.0 msg/s  p50   0.283 ms  p99   0.759 ms
+  brokers     4        rep=2    215488.2 msg/s  consume   202443.6 msg/s  p50   0.279 ms  p99   0.772 ms
+  brokers     4        rep=3    212624.6 msg/s  consume   140741.6 msg/s  p50   0.281 ms  p99   0.824 ms
+  brokers     4        rep=4    218057.9 msg/s  consume   217867.6 msg/s  p50   0.281 ms  p99   0.758 ms
+  brokers     4        rep=5    208809.1 msg/s  consume   208598.4 msg/s  p50   0.287 ms  p99   0.751 ms
+
+── partitions
+  partitions  1        rep=1    124756.3 msg/s  consume    91554.7 msg/s  p50   0.283 ms  p99   6.111 ms
+  partitions  1        rep=2    106400.7 msg/s  consume   106414.9 msg/s  p50   0.451 ms  p99   2.214 ms
+  partitions  1        rep=3    149707.6 msg/s  consume   101631.2 msg/s  p50   0.296 ms  p99   5.670 ms
+  partitions  1        rep=4    141592.9 msg/s  consume   141870.7 msg/s  p50   0.313 ms  p99   2.379 ms
+  partitions  1        rep=5    121904.8 msg/s  consume   121952.7 msg/s  p50   0.399 ms  p99   1.866 ms
+  partitions  2        rep=1    169312.2 msg/s  consume   169143.0 msg/s  p50   0.320 ms  p99   1.025 ms
+  partitions  2        rep=2    154776.3 msg/s  consume   154537.3 msg/s  p50   0.336 ms  p99   1.239 ms
+  partitions  2        rep=3    175583.0 msg/s  consume   175584.6 msg/s  p50   0.320 ms  p99   1.052 ms
+  partitions  2        rep=4    181046.7 msg/s  consume   107183.9 msg/s  p50   0.298 ms  p99   1.075 ms
+  partitions  2        rep=5    188235.3 msg/s  consume   188335.6 msg/s  p50   0.303 ms  p99   1.033 ms
+  partitions  3        rep=1    190476.2 msg/s  consume   190402.8 msg/s  p50   0.324 ms  p99   0.935 ms
+  partitions  3        rep=2    187134.5 msg/s  consume   186907.2 msg/s  p50   0.322 ms  p99   1.009 ms
+  partitions  3        rep=3    190760.1 msg/s  consume   190663.2 msg/s  p50   0.330 ms  p99   0.927 ms
+  partitions  3        rep=4    190193.2 msg/s  consume   190038.1 msg/s  p50   0.330 ms  p99   0.935 ms
+  partitions  3        rep=5    188235.3 msg/s  consume   188231.1 msg/s  p50   0.329 ms  p99   0.952 ms
+  partitions  6        rep=1    186317.3 msg/s  consume   186201.3 msg/s  p50   0.331 ms  p99   0.979 ms
+  partitions  6        rep=2    184438.0 msg/s  consume   184337.4 msg/s  p50   0.332 ms  p99   1.008 ms
+  partitions  6        rep=3    184172.7 msg/s  consume   159652.3 msg/s  p50   0.324 ms  p99   1.047 ms
+  partitions  6        rep=4    183644.2 msg/s  consume   183515.2 msg/s  p50   0.328 ms  p99   1.044 ms
+  partitions  6        rep=5    183118.7 msg/s  consume   182586.3 msg/s  p50   0.338 ms  p99   0.944 ms
+
+── hot
+  hot         0        rep=1    207119.7 msg/s  consume        0.0 msg/s  p50   0.297 ms  p99   0.861 ms
+  hot         0        rep=2    207792.2 msg/s  consume        0.0 msg/s  p50   0.289 ms  p99   0.880 ms
+  hot         0        rep=3    191330.3 msg/s  consume        0.0 msg/s  p50   0.297 ms  p99   0.938 ms
+  hot         0        rep=4    206119.2 msg/s  consume        0.0 msg/s  p50   0.301 ms  p99   0.861 ms
+  hot         0        rep=5    205787.8 msg/s  consume        0.0 msg/s  p50   0.300 ms  p99   0.864 ms
+  hot         25       rep=1    204800.0 msg/s  consume        0.0 msg/s  p50   0.300 ms  p99   0.827 ms
+  hot         25       rep=2    199688.0 msg/s  consume        0.0 msg/s  p50   0.275 ms  p99   1.038 ms
+  hot         25       rep=3    200313.0 msg/s  consume        0.0 msg/s  p50   0.298 ms  p99   0.903 ms
+  hot         25       rep=4    203174.6 msg/s  consume        0.0 msg/s  p50   0.299 ms  p99   0.830 ms
+  hot         25       rep=5    193061.8 msg/s  consume        0.0 msg/s  p50   0.286 ms  p99   1.011 ms
+  hot         50       rep=1    169761.3 msg/s  consume        0.0 msg/s  p50   0.305 ms  p99   1.457 ms
+  hot         50       rep=2    200000.0 msg/s  consume        0.0 msg/s  p50   0.305 ms  p99   0.783 ms
+  hot         50       rep=3    182857.1 msg/s  consume        0.0 msg/s  p50   0.307 ms  p99   1.157 ms
+  hot         50       rep=4    171123.0 msg/s  consume        0.0 msg/s  p50   0.302 ms  p99   1.453 ms
+  hot         50       rep=5    200627.0 msg/s  consume        0.0 msg/s  p50   0.303 ms  p99   0.779 ms
+  hot         75       rep=1    164313.2 msg/s  consume        0.0 msg/s  p50   0.309 ms  p99   1.277 ms
+  hot         75       rep=2    185507.2 msg/s  consume        0.0 msg/s  p50   0.300 ms  p99   0.995 ms
+  hot         75       rep=3    195419.8 msg/s  consume        0.0 msg/s  p50   0.300 ms  p99   0.784 ms
+  hot         75       rep=4    161616.2 msg/s  consume        0.0 msg/s  p50   0.320 ms  p99   1.248 ms
+  hot         75       rep=5    153661.5 msg/s  consume        0.0 msg/s  p50   0.334 ms  p99   1.502 ms
+  hot         100      rep=1    178025.0 msg/s  consume        0.0 msg/s  p50   0.308 ms  p99   0.930 ms
+  hot         100      rep=2    137634.4 msg/s  consume        0.0 msg/s  p50   0.318 ms  p99   2.388 ms
+  hot         100      rep=3    117755.3 msg/s  consume        0.0 msg/s  p50   0.417 ms  p99   1.911 ms
+  hot         100      rep=4    181818.2 msg/s  consume        0.0 msg/s  p50   0.306 ms  p99   0.899 ms
+  hot         100      rep=5    150943.4 msg/s  consume        0.0 msg/s  p50   0.282 ms  p99   2.585 ms
+
+✔ results in /home/curso-1018/message_broker_distribuido/bench/results/bench_kabre-4n-p64_20261128_174807.csv (0 failures)
+
+═══ bench_kabre-4n-p64_20261128_174807.csv · kabre-4n-p64 · cpu Intel(R) Xeon(R) Silver 4316 CPU @ 2.30GHz x 8
+
+── brokers · N brokers, N partitions (R=1, acks=1) · kabre-4n-p64 (4 node(s))
+    p runs      msg/s   S(p)   E(p)   e(p)  Amdahl   p50 ms   p99 ms
+    1    5   156670.7   1.00   1.00           1.00    0.304    1.904
+    2    5   148837.2   0.95   0.48  1.105    1.15    0.370    1.341
+    3    5   188235.3   1.20   0.40  0.748    1.22    0.327    0.951
+    4    5   215488.2   1.38   0.34  0.636    1.25    0.281    0.759
+  Amdahl: parallel fraction f = 0.266, serial 1-f = 0.734, speedup bound 1.4
+
+── hot · share of messages with the same key (3 brokers, 3 partitions) · kabre-4n-p64 (4 node(s))
+    hot % runs      msg/s     MB/s relative   p50 ms   p99 ms  p50 x
+        0    5   206119.2   50.322     1.00    0.297    0.864   1.00
+       25    5   200313.0   48.905     0.97    0.298    0.903   1.00
+       50    5   182857.1   44.643     0.89    0.305    1.157   1.03
+       75    5   164313.2   40.116     0.80    0.309    1.248   1.04
+      100    5   150943.4   36.851     0.73    0.308    1.911   1.04
+
+── partitions · 3 brokers, P partitions (R=1, acks=1) · kabre-4n-p64 (4 node(s))
+    p runs      msg/s   S(p)   E(p)   e(p)  Amdahl   p50 ms   p99 ms
+    1    5   124756.3   1.00   1.00           1.00    0.313    2.379
+    2    5   175583.0   1.41   0.70  0.421    1.29    0.320    1.052
+    3    5   190193.2   1.52   0.51  0.484    1.42    0.329    0.935
+    6    5   184172.7   1.48   0.25  0.613    1.59    0.331    1.008
+  Amdahl: parallel fraction f = 0.445, serial 1-f = 0.555, speedup bound 1.8
+==========================================================
+ [✔] benchmark done: bench/results/
+==========================================================

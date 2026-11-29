@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
-  <rect width="700" height="420" fill="#ffffff" rx="8"/>
-  <text x="350.0" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Speedup S(p) - partitions</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 827 420" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+  <rect width="827" height="420" fill="#ffffff" rx="8"/>
+  <text x="413.5" y="32" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Speedup S(p) - partitions</text>
   <line x1="80" y1="360.0" x2="560" y2="360.0" stroke="#e5e7eb" stroke-width="1"/>
   <text x="68" y="364.0" text-anchor="end" font-size="11" fill="#6b7280">0.0</text>
   <line x1="80" y1="300.0" x2="560" y2="300.0" stroke="#e5e7eb" stroke-width="1"/>
@@ -25,28 +25,76 @@
   <text x="25" y="210.0" text-anchor="middle" transform="rotate(-90 25 210.0)" font-size="12" fill="#4b5563">S(p) by throughput</text>
   <line x1="80" y1="60" x2="80" y2="360" stroke="#9ca3af" stroke-width="1.5"/>
   <line x1="80" y1="360" x2="560" y2="360" stroke="#9ca3af" stroke-width="1.5"/>
-  <path d="M 80.0 316.5 L 240.0 310.4 L 400.0 308.0 L 560.0 308.4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <path d="M 80.0 316.5 L 240.0 314.1 L 400.0 316.2 L 560.0 312.5" fill="none" stroke="#2563eb" stroke-width="2.5"/>
   <circle cx="80.0" cy="316.5" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="240.0" cy="310.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="400.0" cy="308.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="560.0" cy="308.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <line x1="575" y1="70" x2="595" y2="70" stroke="#2563eb" stroke-width="2.5"/>
-  <circle cx="585" cy="70" r="3.5" fill="#2563eb"/>
-  <text x="602" y="74" font-size="11" fill="#374151">steamdeck (1n)</text>
-  <path d="M 80.0 316.5 L 240.0 311.3 L 400.0 309.3 L 560.0 307.0" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,5"/>
+  <circle cx="240.0" cy="314.1" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="316.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="312.5" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="70" x2="611" y2="70" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="593.0" cy="70" r="3.5" fill="#2563eb"/>
+  <text x="618" y="74" font-size="11" fill="#374151">kabre-4n (4n)</text>
+  <path d="M 80.0 316.5 L 240.0 314.8 L 400.0 314.2 L 560.0 313.6" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7,4"/>
   <circle cx="80.0" cy="316.5" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="240.0" cy="311.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="400.0" cy="309.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <circle cx="560.0" cy="307.0" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
-  <line x1="575" y1="94" x2="595" y2="94" stroke="#2563eb" stroke-width="2.5"/>
-  <circle cx="585" cy="94" r="3.5" fill="#2563eb"/>
-  <text x="602" y="98" font-size="11" fill="#374151">steamdeck (1n) Amdahl f=0.21</text>
-  <path d="M 80.0 316.5 L 240.0 273.0 L 400.0 229.6 L 560.0 99.1" fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="5,5"/>
+  <circle cx="240.0" cy="314.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="314.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="313.6" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="94" x2="611" y2="94" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <circle cx="593.0" cy="94" r="3.5" fill="#2563eb"/>
+  <text x="618" y="98" font-size="11" fill="#374151">kabre-4n (4n) Amdahl f=0.07</text>
+  <path d="M 80.0 316.5 L 240.0 298.8 L 400.0 293.7 L 560.0 295.8" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+  <circle cx="80.0" cy="316.5" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="298.8" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="293.7" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="295.8" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="118" x2="611" y2="118" stroke="#ea580c" stroke-width="2.5"/>
+  <circle cx="593.0" cy="118" r="3.5" fill="#ea580c"/>
+  <text x="618" y="122" font-size="11" fill="#374151">kabre-4n-64prod (4n)</text>
+  <path d="M 80.0 316.5 L 240.0 304.1 L 400.0 298.2 L 560.0 290.9" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <circle cx="80.0" cy="316.5" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="304.1" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="298.2" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="290.9" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="142" x2="611" y2="142" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <circle cx="593.0" cy="142" r="3.5" fill="#ea580c"/>
+  <text x="618" y="146" font-size="11" fill="#374151">kabre-4n-64prod (4n) Amdahl f=0.45</text>
+  <path d="M 80.0 316.5 L 240.0 309.4 L 400.0 310.0 L 560.0 312.0" fill="none" stroke="#10b981" stroke-width="2.5"/>
+  <circle cx="80.0" cy="316.5" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="309.4" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="310.0" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="312.0" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="166" x2="611" y2="166" stroke="#10b981" stroke-width="2.5"/>
+  <circle cx="593.0" cy="166" r="3.5" fill="#10b981"/>
+  <text x="618" y="170" font-size="11" fill="#374151">local (1n)</text>
+  <path d="M 80.0 316.5 L 240.0 312.6 L 400.0 311.1 L 560.0 309.5" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <circle cx="80.0" cy="316.5" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="312.6" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="311.1" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="309.5" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="190" x2="611" y2="190" stroke="#10b981" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <circle cx="593.0" cy="190" r="3.5" fill="#10b981"/>
+  <text x="618" y="194" font-size="11" fill="#374151">local (1n) Amdahl f=0.17</text>
+  <path d="M 80.0 316.5 L 240.0 312.5 L 400.0 306.8 L 560.0 307.8" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+  <circle cx="80.0" cy="316.5" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="312.5" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="306.8" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="307.8" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="214" x2="611" y2="214" stroke="#9333ea" stroke-width="2.5"/>
+  <circle cx="593.0" cy="214" r="3.5" fill="#9333ea"/>
+  <text x="618" y="218" font-size="11" fill="#374151">local-64prod (1n)</text>
+  <path d="M 80.0 316.5 L 240.0 311.2 L 400.0 309.1 L 560.0 306.8" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <circle cx="80.0" cy="316.5" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="240.0" cy="311.2" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="400.0" cy="309.1" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="560.0" cy="306.8" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="575" y1="238" x2="611" y2="238" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <circle cx="593.0" cy="238" r="3.5" fill="#9333ea"/>
+  <text x="618" y="242" font-size="11" fill="#374151">local-64prod (1n) Amdahl f=0.22</text>
+  <path d="M 80.0 316.5 L 240.0 273.0 L 400.0 229.6 L 560.0 99.1" fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="7,4"/>
   <circle cx="80.0" cy="316.5" r="4.5" fill="#9ca3af" stroke="#ffffff" stroke-width="1.5"/>
   <circle cx="240.0" cy="273.0" r="4.5" fill="#9ca3af" stroke="#ffffff" stroke-width="1.5"/>
   <circle cx="400.0" cy="229.6" r="4.5" fill="#9ca3af" stroke="#ffffff" stroke-width="1.5"/>
   <circle cx="560.0" cy="99.1" r="4.5" fill="#9ca3af" stroke="#ffffff" stroke-width="1.5"/>
-  <line x1="575" y1="118" x2="595" y2="118" stroke="#9ca3af" stroke-width="2.5"/>
-  <circle cx="585" cy="118" r="3.5" fill="#9ca3af"/>
-  <text x="602" y="122" font-size="11" fill="#374151">Ideal S(p) = p</text>
+  <line x1="575" y1="262" x2="611" y2="262" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <circle cx="593.0" cy="262" r="3.5" fill="#9ca3af"/>
+  <text x="618" y="266" font-size="11" fill="#374151">Ideal S(p) = p</text>
 </svg>
