@@ -129,11 +129,22 @@ python3 bench/plot.py             # gráficos SVG en bench/results/plots/
 
 | Escenario | Qué varía | Métrica |
 | :--- | :--- | :--- |
-| `brokers` | N brokers con N particiones (R=1, acks=1) | speedup por rendimiento de producción |
-| `partitions` | P particiones con 3 brokers | speedup por rendimiento de producción |
+| `brokers` | N brokers con N particiones (R=1, acks=1), con productores y consumidores fijos | speedup por rendimiento de producción |
+| `partitions` | P particiones con 3 brokers, con productores y consumidores fijos | speedup por rendimiento de producción |
 | `hot` | % de mensajes con la misma clave | rendimiento relativo |
 | `consumers` | C miembros de un grupo (incluye más miembros que particiones) | speedup por rendimiento de consumo |
 | `replication` | `acks` 0/1/ALL × R 1..3, productores contra el líder | rendimiento y latencia relativos |
+
+En `brokers` y `partitions` la carga es fija, como pide el enunciado: `BENCH_PRODUCERS`
+productores (8 por omisión) y, al mismo tiempo, un grupo de `BENCH_SCALE_CONSUMERS`
+consumidores (4) que lee el mismo tópico. Con 8 productores el rendimiento lo limita la
+ida y vuelta de cada mensaje (cada productor espera su ack); con 64 se satura el broker.
+Los resultados del repositorio tienen las dos cargas:
+
+```bash
+bash bench/run.sh all                                                        # local, 8 productores
+BENCH_ENV=local-64prod BENCH_PRODUCERS=64 bash bench/run.sh brokers partitions hot  # local, 64
+```
 
 Los CSV crudos quedan en `bench/results/bench_<ambiente>_<fecha>.csv` y el resumen en
 `..._summary.csv`. Con varios ambientes (la máquina local y Kabré), `analyze.py` y

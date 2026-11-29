@@ -7,6 +7,9 @@
 #                (BENCH_BROKERS, default "1 2 3 4"), R=1, acks=1, the producers
 #                split evenly over the brokers
 #   partitions   3 brokers and P partitions (BENCH_PARTITIONS, default "1 2 3 6")
+#                Both run a fixed load of producers AND consumers: while the
+#                producers write, a group of BENCH_SCALE_CONSUMERS members reads
+#                the same topic. X(n) is the produced msg/s under that load.
 #   hot          3 brokers, 3 partitions, a percentage of the messages with the
 #                same key (BENCH_HOT, default "0 25 50 75 100")
 #   consumers    3 brokers, BENCH_GROUP_PARTITIONS partitions (default 4) already
@@ -20,9 +23,11 @@
 # a header of comments that describes the hardware, the MPI and the placement.
 #
 # Environment variables:
-#   BENCH_ENV          label of the environment (default: the hostname)
+#   BENCH_ENV          label of the environment (default: local; the Kabré jobs pass kabre-<N>n)
 #   BENCH_REPS         repetitions per point (default 5)
 #   BENCH_PRODUCERS    producer threads in total (default 8)
+#   BENCH_SCALE_CONSUMERS consumers that read during the brokers and partitions
+#                      scenarios (default 4, one group per run)
 #   BENCH_MESSAGES     messages per producer thread (default 2000)
 #   BENCH_BYTES        bytes per message (default 256)
 #   BENCH_PREFILL      messages written before the consumers scenario (default 40000)
@@ -39,6 +44,7 @@ ROOT=$(pwd)
 
 REPS=${BENCH_REPS:-5}
 PRODUCERS=${BENCH_PRODUCERS:-8}
+SCALE_CONSUMERS=${BENCH_SCALE_CONSUMERS:-4}
 MESSAGES=${BENCH_MESSAGES:-2000}
 BYTES=${BENCH_BYTES:-256}
 PREFILL=${BENCH_PREFILL:-40000}
@@ -48,7 +54,7 @@ PARTITIONS_LIST=${BENCH_PARTITIONS:-1 2 3 6}
 HOT_LIST=${BENCH_HOT:-0 25 50 75 100}
 CONSUMERS_LIST=${BENCH_CONSUMERS:-1 2 3 4 6}
 GROUP_PARTITIONS=${BENCH_GROUP_PARTITIONS:-4}
-ENV_LABEL=${BENCH_ENV:-$(hostname -s)}
+ENV_LABEL=${BENCH_ENV:-local}
 MPIRUN=${MPIRUN:-mpirun}
 MPIRUN_ARGS=${MPIRUN_ARGS:-}
 BASE_PORT=${BASE_PORT:-21000}
@@ -115,9 +121,15 @@ stop_cluster() {
 start_cluster() {
     stop_cluster
     NP=$1
-    rm -rf "${DATA_DIR:?}"/broker*
+    # A new directory for every cluster: on several nodes DATA_DIR is node-local, so
+    # an rm here would only clear the batch node, and a broker that restarts with
+    # the previous cluster's metadata ignores the new controller's tables (their
+    # version is not newer than its own) and topic creation fails.
+    CLUSTER_SEQ=$((${CLUSTER_SEQ:-0} + 1))
+    local cluster_dir="$DATA_DIR/cluster$CLUSTER_SEQ"
+    rm -rf "${DATA_DIR:?}"/cluster*
     # shellcheck disable=SC2086
-    "$MPIRUN" $MPIRUN_ARGS -np "$NP" "$ROOT/bin/brokerd" --base-port "$BASE_PORT" --data "$DATA_DIR" >> "$LOG" 2>&1 &
+    "$MPIRUN" $MPIRUN_ARGS -np "$NP" "$ROOT/bin/brokerd" --base-port "$BASE_PORT" --data "$cluster_dir" >> "$LOG" 2>&1 &
     MPI_PID=$!
     for _ in $(seq 300); do all_answer && return 0; sleep 0.1; done
     echo "the cluster of $NP brokers did not start:" >&2
@@ -216,7 +228,8 @@ scenario_brokers() {
             create_topic "$topic" "$b" 1 || { failed "create $topic"; continue; }
             local line
             # shellcheck disable=SC2046
-            line=$(load "$topic" 1 0 "$PRODUCERS" 0 none $(all_ranks)) || { failed "brokers=$b rep=$rep"; continue; }
+            line=$(load "$topic" 1 0 "$PRODUCERS" "$SCALE_CONSUMERS" "${topic}_group" $(all_ranks)) \
+                || { failed "brokers=$b rep=$rep"; continue; }
             record brokers "$b" "$b" "$b" 1 1 0 "$rep" "$line"
         done
     done
@@ -231,7 +244,8 @@ scenario_partitions() {
             create_topic "$topic" "$p" 1 || { failed "create $topic"; continue; }
             local line
             # shellcheck disable=SC2046
-            line=$(load "$topic" 1 0 "$PRODUCERS" 0 none $(all_ranks)) || { failed "partitions=$p rep=$rep"; continue; }
+            line=$(load "$topic" 1 0 "$PRODUCERS" "$SCALE_CONSUMERS" "${topic}_group" $(all_ranks)) \
+                || { failed "partitions=$p rep=$rep"; continue; }
             record partitions "$p" 3 "$p" 1 1 0 "$rep" "$line"
         done
     done
@@ -302,7 +316,7 @@ NODES=$(echo "${BROKER_HOSTS:-127.0.0.1}" | tr ' ' '\n' | grep . | sort -u | wc 
     echo "# cpu: $(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2 | sed 's/^ //') x $(nproc)"
     echo "# mpi: $("$MPIRUN" --version 2>&1 | head -n 1)"
     echo "# hosts: ${BROKER_HOSTS:-127.0.0.1 (all local)}"
-    echo "# load: producers=$PRODUCERS messages_per_producer=$MESSAGES bytes=$BYTES reps=$REPS"
+    echo "# load: producers=$PRODUCERS scale_consumers=$SCALE_CONSUMERS messages_per_producer=$MESSAGES bytes=$BYTES reps=$REPS"
     echo "env,nodes,scenario,param,brokers,partitions,replication,acks,hot,rep,producers,consumers,messages,bytes,acks_mbbench,produced,seconds,msg_s,mb_s,latency_median_ms,latency_p99_ms,consumed,consume_msg_s"
 } > "$OUT"
 

@@ -31,10 +31,21 @@ raw() {
     exec 7>&-
 }
 
-# Prefixes every line with the time it was read (bash builtin, no process per line).
+# Prefixes every line with the time it was read, with sub-second precision and no
+# process per line: bash 5's EPOCHREALTIME, or one python3 process on older bash
+# (Kabré's compute nodes run bash 4.4).
 stamp() {
     local line
-    while IFS= read -r line; do printf '%s %s\n' "$EPOCHREALTIME" "$line"; done
+    if [ -n "${EPOCHREALTIME:-}" ]; then
+        while IFS= read -r line; do printf '%s %s\n' "$EPOCHREALTIME" "$line"; done
+    elif command -v python3 >/dev/null 2>&1; then
+        python3 -u -c 'import sys, time
+for line in iter(sys.stdin.readline, ""):
+    sys.stdout.write("%.6f %s" % (time.time(), line))
+    sys.stdout.flush()'
+    else
+        while IFS= read -r line; do printf '%s %s\n' "$(date +%s.%N)" "$line"; done
+    fi
 }
 
 echo "═══ test_integration · $NP brokers with $MPIRUN, ports $BASE_PORT-$((BASE_PORT + NP - 1))"
