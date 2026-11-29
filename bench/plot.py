@@ -20,6 +20,24 @@ import analyze  # noqa: E402
 
 PALETTE = ["#2563eb", "#ea580c", "#10b981", "#9333ea", "#dc2626", "#0891b2"]
 IDEAL = "#9ca3af"
+DASH = "7,4"          # dashed series: Amdahl fit, p99, ideal speedup
+LEGEND_SAMPLE = 36    # length of the line sample in the legend, long enough to show the dashes
+
+
+def legend_text_width(text):
+    """Approximate width in px of a legend name at font-size 11 (no font metrics in plain SVG)."""
+    wide, narrow = "mwMW@%", "il.,:;|()[]!' fjtr"
+    px = 0.0
+    for ch in text:
+        if ch in wide:
+            px += 9.5
+        elif ch in narrow:
+            px += 3.5
+        elif ch.isupper() or ch.isdigit():
+            px += 7.0
+        else:
+            px += 6.2
+    return int(px + 0.5)
 
 X_TITLES = {
     "brokers": "Brokers (and partitions)",
@@ -30,10 +48,14 @@ X_TITLES = {
 
 def generate_svg_line_chart(title, x_label, y_label, series_dict, x_vals, y_max=None, is_efficiency=False):
     """SVG line chart; series_dict maps a name to {"color", "data": {x: y}, "dashed"}."""
-    width, height = 700, 420
-    margin_l, margin_r, margin_t, margin_b = 80, 140, 60, 60
-    plot_w = width - margin_l - margin_r
-    plot_h = height - margin_t - margin_b
+    # The plot area is fixed; the legend on the right grows with its longest name,
+    # so no label is cut at the edge of the image.
+    plot_w, plot_h = 480, 300
+    margin_l, margin_t, margin_b = 80, 60, 60
+    legend_name_px = max((legend_text_width(name) for name in series_dict), default=0)
+    margin_r = LEGEND_SAMPLE + 22 + legend_name_px + 16
+    width = margin_l + plot_w + margin_r
+    height = margin_t + plot_h + margin_b
 
     all_y = [v for s in series_dict.values() for v in s["data"].values()]
     if not all_y:
@@ -93,6 +115,7 @@ def generate_svg_line_chart(title, x_label, y_label, series_dict, x_vals, y_max=
     for name, s in series_dict.items():
         color = s["color"]
         data = s["data"]
+        dash = f' stroke-dasharray="{DASH}"' if s.get("dashed") else ''
         points = []
         for p in x_vals:
             if p in data:
@@ -100,16 +123,17 @@ def generate_svg_line_chart(title, x_label, y_label, series_dict, x_vals, y_max=
 
         if len(points) >= 2:
             path_d = f"M {points[0][0]:.1f} {points[0][1]:.1f} " + " ".join([f"L {pt[0]:.1f} {pt[1]:.1f}" for pt in points[1:]])
-            dash = ' stroke-dasharray="5,5"' if s.get("dashed") else ''
             svg.append(f'  <path d="{path_d}" fill="none" stroke="{color}" stroke-width="2.5"{dash}/>')
 
         for pt in points:
             svg.append(f'  <circle cx="{pt[0]:.1f}" cy="{pt[1]:.1f}" r="4.5" fill="{color}" stroke="#ffffff" stroke-width="1.5"/>')
 
         # Legend
-        svg.append(f'  <line x1="{margin_l + plot_w + 15}" y1="{legend_y}" x2="{margin_l + plot_w + 35}" y2="{legend_y}" stroke="{color}" stroke-width="2.5"/>')
-        svg.append(f'  <circle cx="{margin_l + plot_w + 25}" cy="{legend_y}" r="3.5" fill="{color}"/>')
-        svg.append(f'  <text x="{margin_l + plot_w + 42}" y="{legend_y + 4}" font-size="11" fill="#374151">{name}</text>')
+        # The sample repeats the line style: dashed series show their dashes here too.
+        x0 = margin_l + plot_w + 15
+        svg.append(f'  <line x1="{x0}" y1="{legend_y}" x2="{x0 + LEGEND_SAMPLE}" y2="{legend_y}" stroke="{color}" stroke-width="2.5"{dash}/>')
+        svg.append(f'  <circle cx="{x0 + LEGEND_SAMPLE / 2}" cy="{legend_y}" r="3.5" fill="{color}"/>')
+        svg.append(f'  <text x="{x0 + LEGEND_SAMPLE + 7}" y="{legend_y + 4}" font-size="11" fill="#374151">{name}</text>')
         legend_y += 24
 
     svg.append('</svg>')
