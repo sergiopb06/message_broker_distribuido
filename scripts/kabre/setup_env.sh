@@ -25,7 +25,7 @@ if ! command -v mpicc >/dev/null 2>&1; then
     exit 1
 fi
 
-std=$(make -s -f - <<'EOF' 2>/dev/null
+std=$(make -s -f - print-std <<'EOF' 2>/dev/null
 include Makefile
 print-std: ; @echo $(STD)
 EOF

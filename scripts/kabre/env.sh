@@ -11,7 +11,19 @@
 # Exports: MPIRUN (launcher), MPIRUN_ENV (how the launcher forwards a variable),
 # MB_MPI_FLAVOR (openmpi | mpich | unknown).
 
-# Lmod/Environment Modules are shell functions that a batch job may not have yet.
+# The system profile and the module function are not written for `set -u`
+# (Kabré's modules.sh reads OPTPATH, set only by the login profile): relax it
+# while they run and restore the caller's setting at the end of this file.
+case $- in *u*) mb_nounset=1 ;; *) mb_nounset=0 ;; esac
+set +u
+
+# Lmod/Environment Modules are shell functions that a batch job or a plain
+# `ssh host command` may not have yet: load the login profile, which defines
+# them together with the variables they need.
+if ! type module >/dev/null 2>&1 && [ -f /etc/profile ]; then
+    # shellcheck disable=SC1091
+    . /etc/profile >/dev/null 2>&1
+fi
 if ! type module >/dev/null 2>&1; then
     for init in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /usr/share/lmod/lmod/init/bash \
                 /usr/share/Modules/init/bash; do
@@ -32,8 +44,16 @@ if type module >/dev/null 2>&1; then
         # shellcheck disable=SC2086
         module load $MB_MODULES
     elif ! command -v mpicc >/dev/null 2>&1; then
-        gcc_module=$(mb_newest_module '^gcc/')
-        [ -n "$gcc_module" ] && module load "$gcc_module" 2>/dev/null
+        # The newest gcc that runs on THIS node: Kabré builds its newest gcc against a
+        # newer glibc than the compute nodes have (gcc 13.4 and 16.2 need glibc 2.32+,
+        # kura has 2.28), so a module that works on the login node may not start here.
+        for gcc_module in $(module -t avail 2>&1 | grep -E '^gcc/' | sed 's/(default)//' | sort -rV); do
+            module load "$gcc_module" 2>/dev/null
+            if gcc -std=c2x -E -x c /dev/null >/dev/null 2>&1; then
+                break
+            fi
+            module unload "$gcc_module" 2>/dev/null
+        done
         mpi_module=""
         for pattern in '^(mpi/)?openmpi' '^(mpi/)?mpich'; do
             mpi_module=$(mb_newest_module "$pattern")
@@ -48,22 +68,35 @@ if type module >/dev/null 2>&1; then
     fi
 fi
 
+[ "$mb_nounset" = 1 ] && set -u
+unset mb_nounset
+
 export PATH="$HOME/.local/bin:$PATH"
 
-MPIRUN=${MPIRUN:-mpirun}
 if command -v ompi_info >/dev/null 2>&1; then
     MB_MPI_FLAVOR=openmpi
+    # Kabré's mpirun cannot start ranks on a second node (its ORTE daemons never
+    # call back), srun --mpi=pmi2 can: across nodes launch through srun_launch.sh,
+    # which takes the same mpirun command line.
+    if [ -z "${MPIRUN:-}" ] && [ "${SLURM_JOB_NUM_NODES:-1}" -gt 1 ] && command -v srun >/dev/null 2>&1; then
+        MPIRUN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/srun_launch.sh"
+    fi
     MPIRUN_ENV=${MPIRUN_ENV:--x}
+    # The wrapper remembers the gcc Open MPI was built with (gcc 9.3 on Kabré, which
+    # neither knows -std=c23 nor runs outside a login shell): use the gcc loaded above.
+    export OMPI_CC=${OMPI_CC:-gcc}
     # Open MPI's blocking receive spins inside its progress engine; yielding keeps
     # brokers that share a node from starving each other.
     export OMPI_MCA_mpi_yield_when_idle=${OMPI_MCA_mpi_yield_when_idle:-1}
 elif command -v mpichversion >/dev/null 2>&1 || mpirun --version 2>&1 | grep -qi 'hydra\|mpich'; then
     MB_MPI_FLAVOR=mpich
     MPIRUN_ENV=${MPIRUN_ENV:--genvlist}
+    export MPICH_CC=${MPICH_CC:-gcc}
 else
     MB_MPI_FLAVOR=unknown
     MPIRUN_ENV=${MPIRUN_ENV:--x}
 fi
+MPIRUN=${MPIRUN:-mpirun}
 export MPIRUN MPIRUN_ENV MB_MPI_FLAVOR
 
 mb_print_env() {
