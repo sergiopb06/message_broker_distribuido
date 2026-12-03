@@ -1,0 +1,207 @@
+==========================================================
+ Message broker: tests with 3 brokers on 3 nodes
+ Date:      Sat Nov 28 17:07:01 CST 2026
+ Job:       649475 (3 node(s): kura-0d.cnca,kura-2b.cnca,kura-2c.cnca)
+ Batch host kura-0d.cnca, 4 CPUs
+ Directory: /home/curso-1018/message_broker_distribuido
+ [i] gcc:    gcc (GCC) 12.4.0
+ [i] mpicc:  /opt/tools/openmpi-4.1.6-pmi2/bin/mpicc
+ [i] mpirun: /home/curso-1018/message_broker_distribuido/scripts/kabre/srun_launch.sh (openmpi)
+ [i] Open MPI 4.1.6, Thread support: posix (MPI_THREAD_MULTIPLE: yes, OPAL support: yes, OMPI progress: no, ORTE progress: yes, Event lib: yes)
+ [i] python: Python 3.9.19
+==========================================================
+[build] make clean all
+mkdir -p build
+mkdir -p bin
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/brokerd.o src/broker/brokerd.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/groups.o src/broker/groups.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/net_util.o src/broker/net_util.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/protocol.o src/broker/protocol.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/metadata.o src/cluster/metadata.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mpi_layer.o src/cluster/mpi_layer.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/replication.o src/cluster/replication.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/job_queue.o src/cluster/job_queue.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/log.o src/storage/log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/fsutil.o src/storage/fsutil.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mbcli.o src/client/mbcli.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/client.o src/client/client.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mbbench.o src/bench/mbbench.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log.o tests/test_log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log_recovery.o tests/test_log_recovery.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_log_retention.o tests/test_log_retention.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_metadata.o tests/test_metadata.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_race_log.o tests/test_race_log.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_replica_reset.o tests/test_replica_reset.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/test_mpi_layer.o tests/test_mpi_layer.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -c -o build/mb_logdump.o tests/mb_logdump.c
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/brokerd build/brokerd.o build/groups.o build/net_util.o build/protocol.o build/metadata.o build/mpi_layer.o build/replication.o build/job_queue.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mbcli build/mbcli.o build/client.o build/net_util.o build/protocol.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mbbench build/mbbench.o build/client.o build/net_util.o build/protocol.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log build/test_log.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log_recovery build/test_log_recovery.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_log_retention build/test_log_retention.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_metadata build/test_metadata.o build/metadata.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_race_log build/test_race_log.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_replica_reset build/test_replica_reset.o build/log.o build/fsutil.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/test_mpi_layer build/test_mpi_layer.o build/mpi_layer.o
+mpicc -std=c2x -Wall -Wextra -pedantic -O2 -pthread -Iinclude -o bin/mb_logdump build/mb_logdump.o build/log.o build/fsutil.o
+[map] rank -> host with: /home/curso-1018/message_broker_distribuido/scripts/kabre/srun_launch.sh --map-by node -np 3
+      11.0.0.133 11.0.0.139 11.0.0.140 
+
+[test] MPI layer across nodes
+  ✔ test_mpi_layer: 33 checks passed on 3 ranks
+
+[test] clients and consumer groups, one broker per node
+═══ test_integration · 3 brokers with /home/curso-1018/message_broker_distribuido/scripts/kabre/srun_launch.sh, ports 24985-24987
+
+── arranque · clúster de 3 brokers
+  ✔ los 3 brokers responden
+
+── flujo completo · crear, producir, consumir, confirmar y describir el grupo
+  ✔ topic create
+  ✔ topic list lo muestra en otro broker
+  ✔ 30 mensajes sin clave confirmados con acks=all
+  ✔ sin clave se reparten en las 3 particiones
+  ✔ el consumidor recibe los 30, cada uno una vez
+  ✔ group describe: offsets confirmados y lag 0 en las 3 particiones
+  ✔ group describe da lo mismo desde otro broker
+
+── solicitudes mal formadas · ningún broker se cae ni deja de atender
+  ✔ comando desconocido → ERR
+  ✔ PRODUCE con argumentos de menos → ERR
+  ✔ acks inválido → ERR
+  ✔ valor más grande que el máximo → ERR
+  ✔ clave más grande que el máximo → ERR
+  ✔ tópico inexistente → ERR
+  ✔ línea más larga que el límite → ERR
+  ✔ COMMIT de un miembro que no existe → ERR
+  ✔ bytes binarios → ERR o cierre
+  ✔ los 3 brokers siguen respondiendo
+  ✔ y siguen aceptando mensajes
+  ✔ el proceso del clúster sigue vivo
+
+── estrés · 60 productores a la vez sobre la misma partición
+  ✔ 1200 confirmaciones
+  ✔ todas en la misma partición
+  ✔ offsets únicos y sin huecos (0..1199)
+
+── particionado por clave · misma clave → misma partición, desde cualquier broker
+  ✔ 10 claves: cada una siempre cae en la misma partición
+  ✔ y es FNV-1a(clave) mod P
+
+── rebalanceo bajo carga · entran y salen miembros mientras se produce; al menos una vez
+  ✔ 1200 mensajes confirmados
+  ✔ al menos una vez: cada confirmado llegó a algún miembro
+  ✔ el miembro eliminado recibió mensajes antes de morir
+  ✔ los dos que quedan comparten las 4 particiones
+  ✔ y quedaron al día (lag 0)
+  ✔ ninguna partición con dos dueños a la vez (cambios de dueño por partición: 3 ≤ 4)
+
+── sintaxis del enunciado · mbcli host:port con comandos en minúscula y opciones -p -r -k --acks -g --from-beginning
+  ✔ topic create <t> -p 3 -r 2
+  ✔ topic describe <t> muestra las 3 particiones
+  ✔ produce -k cliente42 --acks all confirma 2 mensajes en la misma partición
+  ✔ consume -g --from-beginning recibe los 2
+  ✔ group describe muestra el commit (lag 0 en su partición)
+  ✔ una opción desconocida es un error de uso
+
+── retención · retention.bytes en el broker: se borran los mensajes viejos y los offsets no se reutilizan
+  ✔ topic create con retention.bytes = 16384
+  ✔ 600 mensajes de ~110 B confirmados (offsets 0..599)
+  ✔ los primeros offsets ya no existen (el primero disponible es 493 > 0)
+  ✔ y se lee del primero disponible al último sin huecos
+  ✔ el siguiente offset es 600: no se reutilizan
+
+── persistencia de commits · tras apagar y reiniciar, el grupo conserva sus offsets confirmados
+  ✔ hay commits antes del reinicio
+  ✔ shutdown ordenado
+  ✔ el clúster arranca de nuevo sobre los mismos datos
+  ✔ group describe da los mismos offsets confirmados
+  ✔ el grupo sigue desde sus commits: solo recibe los 3 nuevos
+
+── apagado · shutdown ordenado del clúster
+  ✔ shutdown termina el clúster
+  ✔ mpirun sale con código 0
+
+✔ test_integration: 49 de 49 checks pasaron — todo verde
+
+[test] cluster test, one broker per node
+═══ test_cluster · 3 brokers with /home/curso-1018/message_broker_distribuido/scripts/kabre/srun_launch.sh, ports 23861-23863
+    data: /home/curso-1018/message_broker_distribuido/.cluster_data_649475   replica timeout: 4000 ms
+
+── arranque · cada broker atiende en su puerto
+  ✔ los 3 brokers responden
+
+── metadatos · topic create se reenvía al controlador y se difunde a todos
+  ✔ topic create desde un broker que no es el controlador
+  ✔ todos los brokers ven los mismos líderes y réplicas
+  ✔ crear un tópico existente falla
+  ✔ replicación mayor que N falla
+
+── produce acks=all · reenvío al líder por MPI, orden y offsets consecutivos
+  ✔ partición 0: 100 mensajes confirmados en orden (offsets 0..99)
+  ✔ partición 1: 100 mensajes confirmados en orden (offsets 0..99)
+  ✔ partición 2: 100 mensajes confirmados en orden (offsets 0..99)
+  ✔ acks=1 confirma offsets 100..119 en la partición 0
+  ✔ acks=0 no imprime offsets
+  ✔ acks=0 también queda replicado (HWM = LEO = 140)
+
+── concurrencia · 6 productores en 3 brokers sobre la misma partición
+  ✔ 300 confirmaciones
+  ✔ offsets únicos y sin huecos (100..399)
+
+── visibilidad · un consumidor nunca ve mensajes en o sobre el HWM
+  ✔ 10 mensajes replicados antes de la pausa
+  ✔ acks=1 confirma el offset 10 con una réplica en pausa
+  ✔ el HWM no pasa a la réplica en pausa (hwm=10, leo=11)
+  ✔ el consumidor recibe exactamente los 10 confirmados
+  ✔ y ninguno en o sobre el HWM
+  ✔ la réplica en pausa sale del ISR por tiempo
+  ✔ sin ella el HWM avanza hasta el LEO (11)
+  ✔ ahora el mensaje 10 es visible
+
+── durabilidad · acks=all sigue confirmando con el broker 2 en pausa
+  ✔ partición 0 (líder 0): 50 confirmados desde el offset 140
+  ✔ partición 1 (líder 1): 50 confirmados desde el offset 400
+  ✔ partición 2: su líder está en pausa y la escritura se rechaza
+  ✔ el rechazo es rápido (menos de 3 s)
+
+── reanudación · el broker 2 se pone al día y vuelve al ISR
+  ✔ orders/0: ISR completo de nuevo y HWM = LEO
+  ✔ orders/1: ISR completo de nuevo y HWM = LEO
+  ✔ orders/2: ISR completo de nuevo y HWM = LEO
+  ✔ vis/0: ISR completo de nuevo y HWM = LEO
+  ✔ el broker reanudado vuelve a atender productores (30 confirmados)
+
+── apagado ordenado · shutdown llega a todos, guarda todo y libera MPI
+  ✔ shutdown desde el broker 2 termina el clúster
+  ✔ mpirun sale con código 0
+  ✔ los 3 brokers reportan que se detuvieron
+  ✔ no queda ningún brokerd de esta prueba
+
+── consistencia de réplicas · los logs del ISR son idénticos byte a byte hasta el HWM
+  ✔ orders/0: las 3 réplicas tienen los mismos 190 registros
+  ✔ orders/0: y sus archivos de segmento son idénticos
+  ✔ orders/1: las 3 réplicas tienen los mismos 450 registros
+  ✔ orders/1: y sus archivos de segmento son idénticos
+  ✔ orders/2: las 3 réplicas tienen los mismos 130 registros
+  ✔ orders/2: y sus archivos de segmento son idénticos
+  ✔ vis/0: las 3 réplicas tienen los mismos 11 registros
+
+── persistencia · tras reiniciar, el clúster conserva tópicos, logs y HWM
+  ✔ el clúster arranca de nuevo sobre los mismos datos
+  ✔ orders/0: HWM conservado (190)
+  ✔ orders/1: HWM conservado (450)
+  ✔ orders/2: HWM conservado (130)
+  ✔ orders/0: un consumidor nuevo lee los 190 mensajes en orden
+  ✔ orders/1: un consumidor nuevo lee los 450 mensajes en orden
+  ✔ orders/2: un consumidor nuevo lee los 130 mensajes en orden
+  ✔ todos los mensajes acks=all del inicio siguen ahí
+  ✔ los offsets continúan, no se reutilizan (190)
+  ✔ segundo apagado ordenado
+  ✔ mpirun sale con código 0
+
+✔ test_cluster: 52 de 52 checks pasaron — todo verde
+==========================================================
+ [✔] multi-node tests passed on: 11.0.0.133 11.0.0.139 11.0.0.140 
+==========================================================
